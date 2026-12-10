@@ -497,6 +497,35 @@ h1,.auth h1{font-weight:900!important;letter-spacing:-.03em}
 .legal p,.legal li{margin:0}
 .legal ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
 .legal a{color:var(--fg)}
+.legal.share-page{max-width:820px;gap:12px}
+.legal.share-page h1{font-size:30px;line-height:1.2}
+.legal.share-page h2{font-size:18px;margin:22px 0 2px}
+.sp-kicker{font-size:13px;color:var(--muted);letter-spacing:.02em}
+.sp-stats{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--muted)}
+.sp-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.sp-shot{display:flex;gap:8px;align-items:baseline;font-size:14px;line-height:1.45}
+.sp-shot.done{opacity:.6}
+.sp-kind{flex:none;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:2px 7px;border-radius:999px;background:var(--chip,rgba(127,127,127,.14))}
+.sp-thumb{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.sp-thumb img{width:min(320px,100%);aspect-ratio:16/9;object-fit:cover;border-radius:10px}
+.sp-thumb p{margin:0 0 6px}
+.sp-form{display:flex;flex-direction:column;gap:10px}
+.sp-form textarea{min-height:90px}
+.sp-foot{margin-top:24px}
+.sd-share{max-width:760px;display:flex;flex-direction:column;gap:14px;margin-top:14px}
+.share-url input{font-size:13px}
+.share-card{display:flex;flex-direction:column;gap:10px}
+.share-row{display:flex;gap:8px;flex-wrap:wrap}
+.share-url{flex:1 1 220px;min-width:0}
+.enotes{display:flex;flex-direction:column;gap:8px}
+.enote{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.enote.done{opacity:.55}
+.enote.done .en-body{text-decoration:line-through}
+.en-head{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:14px}
+.en-time{font-size:12px;font-weight:600;padding:1px 7px;border-radius:999px;background:var(--chip,rgba(127,127,127,.14))}
+.en-body{white-space:pre-wrap;font-size:14px;line-height:1.5}
+.en-acts{display:flex;gap:8px;align-items:center}
+.sd-count.hot{background:var(--danger,#d33);color:#fff}
 .foot{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;padding:10px 0 0;font-size:13px;color:var(--muted)}
 .foot a{color:var(--muted)}
 .research{display:flex;flex-direction:column;gap:36px}
@@ -850,6 +879,19 @@ section.solo>.sec-head{display:none}
 .card-top:has(.cal-nav){flex-wrap:wrap}
 @media (max-width:640px){.card-top:has(.cal-nav) h3{flex-basis:100%}.card-top .cal-nav{width:100%;justify-content:space-between}}
 
+/* shot list by script line */
+.cov{gap:10px}
+.cov b{font-family:var(--font-num);font-weight:800}
+.miss-n{color:var(--accent);font-weight:700}
+.ln{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px;padding:12px 0 12px 12px;border-top:1px solid var(--line);border-left:3px solid transparent}
+.shot-head+.ln{border-top:0}
+.ln.missing{border-left-color:var(--accent);background:color-mix(in srgb,var(--accent) 5%,transparent)}
+.ln-text{font-size:16px;line-height:1.55}
+.ln-shots{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ln .shot{grid-template-columns:22px 112px minmax(0,1fr) 30px}
+.loose{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:10px}
+@media (max-width:760px){.ln{grid-template-columns:1fr;gap:8px}}
+
 /* ===== Glass pass: same board, new surface. Cards float as frosted glass over a soft drifting light
    that takes the board's accent color. Nothing here changes layout or behavior. ===== */
 :root{
@@ -1111,6 +1153,64 @@ section.collapsed>.sec-head h2{color:var(--muted)}
 .auth{padding-top:calc(12vh + env(safe-area-inset-top,0px))}
 .auth .btn.primary{padding:12px 16px}
 .auth .field input{padding:12px 13px}
+
+/* ---- Add video, ideas inbox, undo, phone tap targets ---- */
+.inbox .pub-toggle{color:var(--fg)}
+.idea-row{align-items:center}
+.idea-t{display:flex;flex-direction:column;min-width:0}
+.idea-t .name-btn{text-decoration:none;font-weight:600;text-align:left}
+.idea-t a.note{font-size:12px}
+.idea-acts{display:flex;align-items:center;gap:6px;flex-shrink:0}
+#toast.has-undo{display:flex;align-items:center;gap:14px;padding:8px 8px 8px 16px}
+#toast.has-undo button{border:0;background:var(--accent);color:var(--on-accent);font-weight:700;border-radius:99px;padding:6px 14px;cursor:pointer;font-size:14px}
+@media (max-width:640px){
+  .icon-btn{min-width:40px;min-height:40px}
+  .btn.sm{min-height:38px;padding-left:14px;padding-right:14px}
+  .seg.mini button{min-height:36px}
+  .pub-toggle{padding:8px 0}
+}
+.add-vid-phone{display:none}
+@media (max-width:640px){.card-top [data-a=new-video]{display:none}.add-vid-phone{display:block;margin-top:4px}}
+
+/* ---- outlier filters ---- */
+.ofilters{display:flex;flex-wrap:wrap;gap:8px}
+.ofilters select{border:1px solid var(--line-strong);background:var(--bg);border-radius:99px;padding:7px 12px;font:inherit;font-size:14px;font-weight:600;color:var(--fg)}
+.link-btn{border:0;background:none;padding:0;color:var(--fg);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
+.oi-acts{display:flex;align-items:center;gap:6px}
+.show-more{align-self:center}
+/* ---- thumbnail versions ---- */
+.tv-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tv{position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;border:2px solid transparent;padding:0;background:var(--surface);cursor:pointer}
+.tv img{width:100%;height:100%;object-fit:cover;display:block}
+.tv.sel{border-color:var(--accent)}
+.tv-l{position:absolute;left:4px;bottom:4px;background:rgba(0,0,0,.72);color:#fff;font-size:11px;font-weight:800;border-radius:5px;padding:1px 6px}
+.tv.add{display:grid;place-items:center;border:1px dashed var(--line-strong);font-size:13px;font-weight:600;color:var(--muted);text-align:center;padding:4px}
+.tv-switch{display:flex;align-items:center;gap:10px}
+.tiny-row{display:flex;gap:8px;flex-wrap:wrap}
+.tiny-row span{display:flex;flex-direction:column;align-items:center;gap:2px}
+.tiny-row em{font-style:normal;font-size:11px;font-weight:700;color:var(--muted)}
+.small-check .tiny-row .tiny{width:120px}
+.yt-feed.cmp .yt-wrap{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cmp-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px;color:var(--yf)}
+@media (max-width:640px){.yt-feed.cmp .yt-wrap{grid-template-columns:1fr}}
+/* ---- description + chapters ---- */
+.mono-ta{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;line-height:1.6}
+.warn-t{color:var(--danger);font-weight:600}
+
+/* ---- results tab ---- */
+.res-top{flex-direction:row;align-items:center;gap:16px}
+.res-th{width:220px;flex-shrink:0;border-radius:10px;overflow:hidden;display:block}
+.res-tx{display:flex;flex-direction:column;gap:6px;min-width:0}
+.res-tx b{font-family:var(--font-display);font-size:19px;line-height:1.25}
+.res-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.res-stats>div{display:flex;flex-direction:column;gap:2px;padding:2px 0 2px 16px;border-left:1px solid var(--line)}
+.res-stats>div:first-child{border-left:0;padding-left:0}
+.res-stats b{font-family:var(--font-num);font-weight:800;font-size:clamp(22px,2.4vw,30px);line-height:1.15}
+.res-stats span{font-size:13px;color:var(--muted)}
+.res-stats .lab{font-weight:600}
+.ru-btn{border:0;background:none;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.ask{font-size:13px;font-weight:700;color:var(--accent)}
+@media (max-width:640px){.res-top{flex-direction:column;align-items:stretch}.res-th{width:100%}.res-stats>div{padding-left:10px}}
 </style>
 </head>
 <body>
@@ -1187,7 +1287,7 @@ function exampleBoard(){
       {id:uid(), name:"Channel", goals:[
         {id:uid(), type:"pipeline", title:"Videos in progress",
           stages:["Pick idea","Title + thumbnail","Record","Edit","Publish"],
-          items:[{id:uid(),label:"Example: Video 1",stage:2,due:daysFromNow(3)},{id:uid(),label:"Example: Video 2",stage:0,due:daysFromNow(10)}]}
+          items:[{id:uid(),label:"Example: Video 1",stage:2,due:daysFromNow(3)},{id:uid(),label:"Example: Video 2",stage:0,due:daysFromNow(10)},{id:uid(),label:"Secret base under spawn",stage:5,finishedAt:daysFromNow(-2)}]}
       ]},
       {id:uid(), name:"Plan", goals:[
         {id:uid(), type:"calendar", title:"Upload calendar", showPipeline:true, calView:"week", events:[{id:uid(), date:daysFromNow(5), label:"Example: Collab call"}]}
@@ -1262,7 +1362,8 @@ function starterBoard(){
   return { v:1, example:false, onboarded:false, name:"My Board", accent:"mono", countdown:{label:"",date:""},
     sections:[
       {id:uid(), name:"Channel", goals:[
-        {id:uid(), type:"pipeline", title:"Videos in progress", stages:["Pick idea","Title + thumbnail","Record","Edit","Publish"], items:[]}
+        {id:uid(), type:"pipeline", title:"Videos in progress", stages:["Pick idea","Title + thumbnail","Record","Edit","Publish"],
+          items:[{id:uid(), label:"Sample video: open me", stage:1, sample:true, due:daysFromNow(7)}]}
       ]},
       {id:uid(), name:"Plan", goals:[
         {id:uid(), type:"calendar", title:"Upload calendar", showPipeline:true, calView:"week", events:[]}
@@ -1410,6 +1511,18 @@ async function scanOutliers(cacheOnly){
   ideas.busy.scan=false; render();
 }
 function toast(t){ let el=document.getElementById("toast"); if(el) el.remove(); el=document.createElement("div"); el.id="toast"; el.textContent=t; document.body.appendChild(el); setTimeout(()=>el.remove(),2400); }
+// Toast with an Undo button. `undo` puts things back; `after` runs only if nobody pressed Undo (e.g. deleting server copies).
+let undoTimer=null;
+function toastUndo(msg, undo, after){
+  let el=document.getElementById("toast"); if(el) el.remove(); clearTimeout(undoTimer);
+  el=document.createElement("div"); el.id="toast"; el.className="has-undo";
+  el.innerHTML=`<span></span><button type="button">Undo</button>`; el.firstChild.textContent=msg; document.body.appendChild(el);
+  let undone=false;
+  el.querySelector("button").addEventListener("click", ()=>{ undone=true; el.remove(); clearTimeout(undoTimer); undo(); toast("Restored"); });
+  undoTimer=setTimeout(()=>{ el.remove(); if(!undone && after) after(); }, 6000);
+}
+// Snapshot the whole board so a delete can be put back exactly.
+function boardUndo(msg, after){ const snap=JSON.stringify(state); return ()=>toastUndo(msg, ()=>{ state=JSON.parse(snap); commit(); }, after); }
 const addedIdeas=new Set();
 function markIdeaAdded(n){ addedIdeas.add(n); const b=document.querySelector(`[data-a="idea-add"][data-v="${n}"]`); if(b){ b.textContent="Added"; b.disabled=true; } }
 function pipelines(){ const out=[]; for(const s of state.sections) for(const g of s.goals) if(g.type==="pipeline") out.push(g); return out; }
@@ -1420,8 +1533,8 @@ function addIdeaToPipeline(title, pipeId, source){
     pipe={id:uid(), type:"pipeline", title:"Videos in progress", stages:["Pick idea","Title + thumbnail","Record","Edit","Publish"], items:[]};
     (state.sections[0]||(state.sections[0]={id:uid(),name:"Channel",goals:[]})).goals.unshift(pipe);
   }
-  pipe.items.push({id:uid(), label:title, stage:0, ...(source?{source}:{})});
-  commit(); toast(`Added to ${pipe.title}`);
+  pipe.items.push({id:uid(), label:title, stage:0, idea:true, ...(source?{source}:{})});
+  ideasOpen[pipe.id]=true; commit(); toast("Saved to your ideas");
 }
 
 function latestPanel(){
@@ -1454,20 +1567,34 @@ function latestPanel(){
     <div class="note">Older videos have had more time to collect views, so a new upload usually starts below your typical number. Like and comment rates are a fairer early comparison.</div>
   </div>`;
 }
+let outLimit=12;
 function outliersPanel(){
   const sc=ideas.scan;
   if(ideas.busy.scan) return `<div class="loading">Searching your niche for outliers… this takes a few seconds.</div>`;
   let h=ideas.err.scan?`<div class="err">${esc(ideas.err.scan)}</div>`:"";
   if(!sc) return h+`<div class="note">Pick up to 3 keywords for your niche and tap Find outliers. Each scan is saved for the day.</div>`;
   if(!sc.outliers?.length) return h+`<div class="note">No outliers found for these keywords. Try broader keywords or a longer time range.</div>`;
-  h+=`<div class="note">${sc.outliers.length} videos from the last ${sc.days} days, ranked by views ÷ subscribers. Scanned ${esc(ago(sc.scannedAt))}.</div><div class="olist">`;
-  h+=sc.outliers.slice(0,12).map(o=>`<div class="oi">
+  const f=state.outFilter||{len:"any",age:"any",sort:"score"}, dis=new Set(state.dismissed||[]);
+  const lenOk=o=>{ const x=o.seconds||0; return f.len==="any"||(f.len==="short"&&x>0&&x<=180)||(f.len==="mid"&&x>180&&x<600)||(f.len==="long"&&x>=600&&x<1800)||(f.len==="xl"&&x>=1800); };
+  const ageOk=o=>f.age==="any"||(Date.now()-new Date(o.publishedAt).getTime())<=(+f.age)*86400000;
+  let list=sc.outliers.filter(o=>!dis.has(o.id)&&lenOk(o)&&ageOk(o));
+  list=[...list].sort(f.sort==="new"?(a,b)=>new Date(b.publishedAt)-new Date(a.publishedAt):f.sort==="views"?(a,b)=>b.views-a.views:(a,b)=>b.score-a.score);
+  const hidden=sc.outliers.filter(o=>dis.has(o.id)).length, lim=outLimit;
+  const sel=(k,opts)=>`<select data-of="${k}" aria-label="${k==="len"?"Video length":k==="age"?"Posted":"Sort"}">${opts.map(([v,l])=>`<option value="${v}" ${f[k]===v?"selected":""}>${l}</option>`).join("")}</select>`;
+  h+=`<div class="ofilters">${sel("sort",[["score","Biggest outliers"],["new","Newest"],["views","Most views"]])}
+    ${sel("len",[["any","Any length"],["short","Shorts (under 3 min)"],["mid","3–10 min"],["long","10–30 min"],["xl","30 min+"]])}
+    ${sel("age",[["any",`Last ${sc.days} days`],["7","Last 7 days"],["14","Last 14 days"]])}</div>
+    <div class="note">${list.length} of ${sc.outliers.length} videos, scored by views ÷ subscribers. Scanned ${esc(ago(sc.scannedAt))}.${hidden?` <button class="link-btn" data-a="out-undismiss">Show ${hidden} hidden</button>`:""}</div>`;
+  if(!list.length) return h+`<div class="note">Nothing matches these filters.</div>`;
+  h+=`<div class="olist">`;
+  h+=list.slice(0,lim).map(o=>`<div class="oi">
     <a href="https://www.youtube.com/watch?v=${esc(o.id)}" target="_blank" rel="noopener">${o.thumb?`<img class="thumb" src="${esc(o.thumb)}" alt="" referrerpolicy="no-referrer">`:`<div class="thumb"></div>`}</a>
     <div><a href="https://www.youtube.com/watch?v=${esc(o.id)}" target="_blank" rel="noopener"><b>${esc(o.title)}</b></a>
       <div class="m">${esc(o.channelTitle)} · ${short(o.subscribers)} subs · ${short(o.views)} views · ${esc(ago(o.publishedAt))}</div>
       <div class="oi-row"><span class="pill up" title="Views divided by the channel's subscribers">${times(o.score)}</span>
-      <button class="btn sm" data-a="out-add" data-v="${esc(o.id)}" ${chAdded.has(o.id)?"disabled":""}>${chAdded.has(o.id)?"Added":"+ Add to pipeline"}</button></div></div></div>`).join("");
-  return h+`</div>`;
+      <span class="oi-acts"><button class="btn sm" data-a="out-add" data-v="${esc(o.id)}" ${chAdded.has(o.id)?"disabled":""}>${chAdded.has(o.id)?"Saved":"+ Save idea"}</button>
+      <button class="icon-btn" data-a="out-dismiss" data-v="${esc(o.id)}" title="Hide this video" aria-label="Hide this video">✕</button></span></div></div></div>`).join("");
+  return h+`</div>${list.length>lim?`<button class="btn sm ghost show-more" data-a="out-more">Show more (${list.length-lim})</button>`:""}`;
 }
 function ideasPanel(){
   const sc=ideas.scan; if(!sc?.ideas?.length) return "";
@@ -1930,17 +2057,22 @@ function itemExtras(it, fin){
 }
 function safeUrl(u){ try{ const x=new URL(u); return /^https?:$/.test(x.protocol)?x.href:"#"; }catch(e){ return "#"; } }
 function viewToggle(g){
-  return "";
+  return editing ? "" : `<button class="btn sm" data-a="new-video" data-id="${g.id}">+ Add video</button>`;
   return `<div class="seg mini" role="group" aria-label="Pipeline view"><button data-a="pipe-view" data-id="${g.id}" data-v="list" aria-pressed="${g.view!=="columns"}">List</button><button data-a="pipe-view" data-id="${g.id}" data-v="columns" aria-pressed="${g.view==="columns"}">Columns</button></div>`;
 }
-const pubOpen={}, recentFin=new Set();
+const pubOpen={}, ideasOpen={}, recentFin=new Set();
 function pipelineList(g){
   const last=g.stages.length-1;
-  const vis=g.items.filter(it=>it.stage<=last || recentFin.has(it.id));
-  const done=g.items.filter(it=>it.stage>last && !recentFin.has(it.id)).sort((a,b)=>(b.finishedAt||"").localeCompare(a.finishedAt||""));
+  const vis=g.items.filter(it=>!it.idea && (it.stage<=last || recentFin.has(it.id)));
+  const done=g.items.filter(it=>!it.idea && it.stage>last && !recentFin.has(it.id)).sort((a,b)=>(b.finishedAt||"").localeCompare(a.finishedAt||""));
+  const idl=g.items.filter(it=>it.idea);
+  const ideasHtml=idl.length?`<div class="pub inbox"><button class="pub-toggle" data-a="ideas-toggle" data-id="${g.id}" aria-expanded="${!!ideasOpen[g.id]}">${ideasOpen[g.id]?"Hide":"Show"} ideas (${idl.length})</button>
+    ${ideasOpen[g.id]?`<div class="pub-list">${idl.map(it=>`<div class="pub-row idea-row"><span class="idea-t"><button class="name-btn" data-a="vid-open" data-id="${g.id}" data-item="${it.id}">${esc(it.label||"Untitled")}</button>
+      ${it.source?.id&&/^[\w-]{6,20}$/.test(it.source.id)?`<a class="note" href="https://www.youtube.com/watch?v=${esc(it.source.id)}" target="_blank" rel="noopener">from an outlier ↗</a>`:""}</span>
+      <span class="idea-acts"><button class="btn sm" data-a="idea-start" data-id="${g.id}" data-item="${it.id}">Start</button><button class="icon-btn" data-a="idea-del" data-id="${g.id}" data-item="${it.id}" title="Delete idea" aria-label="Delete idea">✕</button></span></div>`).join("")}</div>`:""}</div>`:"";
   const pub=done.length?`<div class="pub"><button class="pub-toggle" data-a="pub-toggle" data-id="${g.id}" aria-expanded="${!!pubOpen[g.id]}">${pubOpen[g.id]?"Hide":"Show"} published (${done.length})</button>
     ${pubOpen[g.id]?`<div class="pub-list">${done.map(it=>`<div class="pub-row"><button class="name-btn" data-a="vid-open" data-id="${g.id}" data-item="${it.id}">${esc(it.label||"Untitled")}</button>
-      <span class="note">${it.finishedAt?`Finished ${esc(new Date(it.finishedAt+"T00:00:00").toLocaleDateString(undefined,{month:"short",day:"numeric"}))}`:"Finished"}</span></div>`).join("")}</div>`:""}</div>`:"";
+      <span class="note">${(()=>{ const v=ytVideo(it); return v?`${shortNum(v.views)} views${v.score!=null?` · ${paceLabel(v.score)}`:""}`:""; })() || (it.finishedAt?`Finished ${esc(new Date(it.finishedAt+"T00:00:00").toLocaleDateString(undefined,{month:"short",day:"numeric"}))}`:"Finished")}</span></div>`).join("")}</div>`:""}</div>`:"";
   return `<div class="items">${vis.length?vis.map(it=>{
       const fin=it.stage>=last+1;
       return `<div class="item ${fin?"finished":""}" data-anim-c="${g.id}-${it.id}"><div class="item-main">
@@ -1949,7 +2081,8 @@ function pipelineList(g){
         <div class="acts">${!editing?`<button class="btn sm ghost" data-a="back" data-id="${g.id}" data-item="${it.id}" ${it.stage===0?"disabled":""} aria-label="Previous stage">←</button>
         <button class="btn sm" data-a="adv" data-id="${g.id}" data-item="${it.id}" ${fin?"disabled":""}>${it.stage===last?"Finish":"Next"}</button>`:""}</div>
         <div class="stages" style="--n:${g.stages.length}">${g.stages.map((s,i)=>`<button class="stg ${i<it.stage||fin?"on":""}${i===it.stage&&!fin?"cur":""}" data-a="set-stage" data-id="${g.id}" data-item="${it.id}" data-v="${i}" data-anim-c="${g.id}-${it.id}-${i}" title="Move to ${esc(s)}" ${editing?"disabled":""}><span>${esc(s)}</span></button>`).join("")}</div></div>`;}).join("")
-      :`<div class="empty">Nothing in progress. Add ideas from the Research tab${editing?" or with + Add item":""}.</div>`}</div>${pub}
+      :`<div class="empty">Nothing in progress. Tap + Add video, or save ideas from the Research tab.</div>`}</div>
+      ${editing?"":`<button class="add-goal add-vid-phone" data-a="new-video" data-id="${g.id}">+ Add video</button>`}${ideasHtml}${pub}
       ${!editing?"":`<div class="row"><button class="btn sm" data-a="quick-item" data-id="${g.id}">+ Add item</button>${g.items.some(i=>i.stage>last)?`<button class="btn sm ghost" data-a="clear-done" data-id="${g.id}">Clear finished</button>`:""}</div>`}`;
 }
 function pipelineColumns(g){
@@ -2085,15 +2218,28 @@ function defaultScript(it){
     sections:[{id:uid(),name:"Hook",text:""},{id:uid(),name:"Intro",text:""},{id:uid(),name:"Main",text:""},{id:uid(),name:"Outro",text:""}],
     shots:[], titles:[{id:uid(), text:it?.label||""}], pick:null, thumb:{img:"",concept:"",text:""} };
 }
+// What a new account's sample video starts with: a short guide written as a script, so every tab has something in it.
+function sampleScript(it){
+  const d=defaultScript(it);
+  d.sections[0].text="This is a sample video. Each video gets its own workspace: Script, Shots, Packaging and Details.";
+  d.sections[1].text="Write your script here in sections. The length estimate at the top updates as you type.";
+  d.sections[2].text="Open the Shots tab to match footage to every line. Lines without footage are highlighted, so nothing gets missed.\n\nPackaging is where you write title options, add thumbnails and see them in a mock YouTube feed.";
+  d.sections[3].text="When you're done exploring, delete this video from the Details tab and add your own with + Add video.";
+  const ln=(i,n)=>lineKey(splitLines(d.sections[i].text)[n]);
+  d.shots=[{id:uid(),sec:d.sections[0].id,line:ln(0,0),kind:"A-roll",desc:"Talking to camera",done:false}];
+  d.titles=[{id:uid(),text:"My first video in Creator Board"}]; d.pick=d.titles[0].id;
+  return d;
+}
 function demoScript(it){
   const d=defaultScript(it);
   d.sections[0].text="Day one. The door sealed shut behind me, and all I had was a crafting table and one torch.";
   d.sections[1].text="The rules are simple: I can't leave this room until I've built everything on this list. If I die, my friends get to keep my stuff.";
   d.sections[2].text="The first problem was light. One torch doesn't last long when you're digging through stone, so I went straight for coal.\n\nBy day ten I had a farm, a furnace room and a very angry chicken.";
   d.sections[3].text="If you want to see whether I made it out, the next part is already up. See you there.";
-  d.shots=[{id:uid(),sec:d.sections[0].id,kind:"Gameplay",desc:"Door slamming shut, slow push-in on the crafting table",done:false},
-    {id:uid(),sec:d.sections[1].id,kind:"Graphic",desc:"Rules list on screen, ticked off one at a time",done:false},
-    {id:uid(),sec:d.sections[2].id,kind:"B-roll",desc:"Timelapse of the farm being built",done:true}];
+  const ln=(i,n)=>lineKey(splitLines(d.sections[i].text)[n]);
+  d.shots=[{id:uid(),sec:d.sections[0].id,line:ln(0,1),kind:"Gameplay",desc:"Door slamming shut, slow push-in on the crafting table",done:false},
+    {id:uid(),sec:d.sections[1].id,line:ln(1,0),kind:"Graphic",desc:"Rules list on screen, ticked off one at a time",done:false},
+    {id:uid(),sec:d.sections[2].id,line:ln(2,2),kind:"B-roll",desc:"Timelapse of the farm being built",done:true}];
   d.titles=[{id:uid(),text:"I Survived 100 Days Locked Inside My SMP Base"},{id:uid(),text:"I Can't Leave This Room Until I Beat Minecraft"}];
   d.pick=d.titles[0].id; d.thumb.concept="Me pressed against a glass door, sealed room behind me, torch light only."; d.thumb.text="DAY 1";
   return d;
@@ -2105,15 +2251,17 @@ function pickedTitle(d, it){ const t=(d?.titles||[]).find(x=>x.id===d.pick) || (
 async function loadScript(iid, it){
   if(scripts[iid]) return;
   scriptMeta[iid]={loading:true};
-  if(demo || !sb || !me){ scripts[iid]= it?.label?.startsWith("Example: Video 1") ? demoScript(it) : defaultScript(it); scriptMeta[iid]={}; return; }
+  if(demo || !sb || !me){ scripts[iid]= it?.label?.startsWith("Example: Video 1") ? demoScript(it) : it?.sample ? sampleScript(it) : defaultScript(it); scriptMeta[iid]={}; return; }
   const { data, error } = await sb.from("scripts").select("data").eq("video_id", iid).maybeSingle();
   if(error){ scriptMeta[iid]={err:/relation|does not exist|schema cache/i.test(error.message) ? "Script storage isn't set up yet (run 9-scripts.sql in Supabase). Changes here won't be saved." : "Couldn't load this video's script: "+error.message}; scripts[iid]=defaultScript(it); return; }
-  scripts[iid]=Object.assign(defaultScript(it), data?.data||{});
+  scripts[iid]=Object.assign(data?.data ? defaultScript(it) : (it?.sample ? sampleScript(it) : defaultScript(it)), data?.data||{});
   scriptMeta[iid]={};
 }
 function sdSave(){
   if(!studio) return; const iid=studio.iid, d=scripts[iid], {it}=sdCur();
-  if(it){ const w=words(d.sections.map(s=>s.text).join(" ")); if(it.scriptWords!==w){ it.scriptWords=w; state.example=false; persist(); } }
+  if(it){ const w=words(d.sections.map(s=>s.text).join(" ")), pt=pickedTitle(d,it); let ch=false;
+    if(it.scriptWords!==w){ it.scriptWords=w; ch=true; } if(pt && pt!==it.label && it.pubTitle!==pt){ it.pubTitle=pt; ch=true; }
+    if(ch){ state.example=false; persist(); } }
   if(demo || !sb || !me || scriptMeta[iid]?.err) { sdStatus(demo?"Preview · changes aren't saved":""); return; }
   sdStatus("Saving…"); clearTimeout(sdSaveTimer);
   sdSaveTimer=setTimeout(async ()=>{
@@ -2127,7 +2275,7 @@ async function openStudio(gid, iid, tab){
   const {it}=findItem(gid, iid); if(!it) return;
   closeSheet();
   studio={ gid, iid, tab: tab||"script", feed:"home", feedDark: document.documentElement.dataset.theme==="dark" || (!document.documentElement.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches), pos:1, ai:null, status:"" };
-  sdConfirmDel=false; if(!chData.data) loadChannels();
+  sdConfirmDel=false; if(!chData.data) loadChannels(); if(!it.idea) loadShare(iid, it);
   document.getElementById("app").hidden=true; document.getElementById("studio").hidden=false; window.scrollTo({top:0});
   renderStudio();
   await loadScript(iid, it);
@@ -2142,17 +2290,18 @@ function closeStudio(){
 function renderStudio(){
   const el=document.getElementById("studio"); if(!studio){ el.innerHTML=""; return; }
   const {g,it,d}=sdCur(); if(!it){ closeStudio(); return; }
-  const fin=it.stage>=g.stages.length, stageName=fin?"Finished":g.stages[it.stage];
-  const tabs=[["script","Script"],["shots","Shots"],["package","Packaging"],["details","Details"]];
+  const fin=it.stage>=g.stages.length, stageName=it.idea?"Idea":fin?"Finished":g.stages[it.stage];
+  const tabs=[["script","Script"],["shots","Shots"],["package","Packaging"],["results","Results"],["details","Details"]];
   let h=`<div class="sd-top"><button class="btn" data-a="sd-close">← Board</button>
     <div class="sd-head"><div class="un-kicker">${esc(g.title||"Pipeline")} · ${esc(stageName)}${it.due?` · due ${esc(new Date(it.due+"T00:00:00").toLocaleDateString(undefined,{month:"short",day:"numeric"}))}`:""}</div>
     <h1>${esc(it.label||"Untitled")}</h1></div><span class="sd-status" id="sd-status">${esc(studio.status||"")}</span></div>
-    <nav class="tabs sd-tabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" class="tab" data-a="sd-tab" data-v="${k}" aria-selected="${studio.tab===k}">${l}${k==="shots"&&d?.shots?.length?` <span class="sd-count">${d.shots.length}</span>`:""}</button>`).join("")}</nav>`;
+    <nav class="tabs sd-tabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" class="tab" data-a="sd-tab" data-v="${k}" aria-selected="${studio.tab===k}">${l}${k==="shots"&&d?.shots?.length?` <span class="sd-count">${d.shots.length}</span>`:""}${k==="details"&&openNotes(it.id)?` <span class="sd-count hot" title="Notes from your editor">${openNotes(it.id)}</span>`:""}</button>`).join("")}</nav>`;
   if(scriptMeta[studio.iid]?.err) h+=`<div class="banner">${esc(scriptMeta[studio.iid].err)}</div>`;
   if(!d) h+=`<div class="note">Loading…</div>`;
   else if(studio.tab==="script") h+=sdScriptTab(g,it,d);
   else if(studio.tab==="shots") h+=sdShotsTab(it,d);
   else if(studio.tab==="package") h+=sdPackageTab(it,d);
+  else if(studio.tab==="results") h+=sdResultsTab(g,it,d);
   else h+=sdDetailsTab(g,it);
   el.innerHTML=h;
   el.querySelectorAll("textarea.sec-text").forEach(autoGrow);
@@ -2211,35 +2360,91 @@ function aiBox(ai){
 }
 
 /* shots tab */
+// Script lines: each sentence (or line break) of a section, so footage can be matched line by line.
+function splitLines(text){
+  return String(text||"").split(/\n+/).flatMap(p=>p.match(/[^.!?]+(?:[.!?]+["'”’)\]]*|$)/g)||[]).map(x=>x.trim()).filter(Boolean);
+}
+const lineKey = t => String(t||"").trim().toLowerCase().replace(/\s+/g," ").slice(0,140);
+function shotRow(x){
+  return `<div class="shot ${x.done?"done":""}"><input type="checkbox" ${x.done?"checked":""} data-sf="shot-done" data-id="${x.id}" aria-label="Done">
+    <select data-sf="shot-kind" data-id="${x.id}" aria-label="Shot type">${SHOT_KINDS.map(k=>`<option ${x.kind===k?"selected":""}>${k}</option>`).join("")}</select>
+    <input class="shot-desc" value="${esc(x.desc)}" data-sf="shot-desc" data-id="${x.id}" placeholder="What's on screen for this line?" aria-label="Shot description">
+    <button class="icon-btn" data-a="sd-shot-del" data-id="${x.id}" title="Remove shot" aria-label="Remove shot">✕</button></div>`;
+}
+function lineCoverage(d){
+  let total=0, covered=0;
+  d.sections.forEach(sec=>splitLines(sec.text).forEach(l=>{ total++; if(d.shots.some(x=>x.sec===sec.id && x.line===lineKey(l))) covered++; }));
+  return {total, covered};
+}
 function sdShotsTab(it,d){
-  const groups=[...d.sections.map(s=>({id:s.id,name:s.name})), {id:null,name:"General"}];
-  const done=d.shots.filter(x=>x.done).length;
-  let h=`<div class="sd-bar"><span class="meta">${d.shots.length?`${d.shots.length} shot${d.shots.length>1?"s":""} · ${done} done`:"Plan what to record and what the editor should add, section by section."}</span>
-    <span class="toolbar"><button class="btn" data-a="sd-ai" data-v="shots" ${words(d.sections.map(s=>s.text).join(" "))?"":"disabled"}>✦ Suggest shots from script</button>
+  const view=studio.shotView||"line", done=d.shots.filter(x=>x.done).length, cov=lineCoverage(d);
+  let h=`<div class="sd-bar"><div class="seg mini" role="group" aria-label="Shot list view"><button data-a="sd-shot-view" data-v="line" aria-pressed="${view==="line"}">By script line</button><button data-a="sd-shot-view" data-v="list" aria-pressed="${view==="list"}">By section</button></div>
+    <span class="toolbar"><button class="btn" data-a="sd-ai" data-v="shots" ${words(d.sections.map(s=>s.text).join(" "))?"":"disabled"}>✦ Suggest shots</button>
     <button class="btn" data-a="sd-copy-shots" ${d.shots.length?"":"disabled"}>Copy for editor</button></span></div>`;
   if(studio.ai?.mode==="shots"){ const ai=studio.ai; h+= ai.busy?`<div class="ai-box"><span class="note">✦ Reading your script…</span></div>` : ai.err?`<div class="ai-box"><span class="note err">${esc(ai.err)}</span><button class="btn sm ghost" data-a="sd-ai-close" style="align-self:flex-start">Close</button></div>`:""; }
+  if(view==="line"){
+    if(!cov.total) return h+`<div class="note">Write your script first. Each line shows up here so you can match footage to it.</div>`;
+    const miss=cov.total-cov.covered;
+    h+=`<div class="cov card"><div><b>${cov.covered} of ${cov.total}</b> lines have footage${miss?` · <span class="miss-n">${miss} still need${miss===1?"s":""} a shot</span>`:" · every line is covered"}</div>
+      <div class="track"><div class="fill" data-anim-w="cov-${it.id}" style="width:${cov.total?cov.covered/cov.total*100:0}%"></div></div>
+      <label class="check"><input type="checkbox" data-sf="only-missing" ${studio.onlyMissing?"checked":""}><span>Only show lines without footage</span></label></div>`;
+    d.sections.forEach(sec=>{
+      const lines=splitLines(sec.text); if(!lines.length) return;
+      const keys=new Set(lines.map(lineKey));
+      const rows=lines.map(l=>{ const k=lineKey(l), list=d.shots.filter(x=>x.sec===sec.id && x.line===k);
+        if(studio.onlyMissing && list.length) return "";
+        return `<div class="ln ${list.length?"":"missing"}"><div class="ln-text">${esc(l)}</div>
+          <div class="ln-shots">${list.map(shotRow).join("")}
+          <button class="btn sm ${list.length?"ghost":""}" data-a="sd-shot-add" data-id="${sec.id}" data-line="${esc(k)}" style="align-self:flex-start">${list.length?"+ Another shot":"+ Add footage"}</button></div></div>`; }).join("");
+      const loose=d.shots.filter(x=>x.sec===sec.id && !keys.has(x.line));
+      const c=lines.filter(l=>d.shots.some(x=>x.sec===sec.id && x.line===lineKey(l))).length;
+      if(!rows && !loose.length) return;
+      h+=`<div class="shot-grp"><div class="shot-head"><h3>${esc(sec.name||"Section")}</h3><span class="meta">${c} of ${lines.length} lines</span></div>${rows}
+        ${loose.length?`<div class="loose"><div class="note">Other shots for this section${loose.some(x=>x.line)?" (their script line was edited)":""}</div>${loose.map(shotRow).join("")}</div>`:""}</div>`;
+    });
+    const general=d.shots.filter(x=>!d.sections.some(s=>s.id===x.sec));
+    if(general.length && !studio.onlyMissing) h+=`<div class="shot-grp"><div class="shot-head"><h3>General</h3></div>${general.map(shotRow).join("")}</div>`;
+    return h;
+  }
+  h+=`<div class="note">${d.shots.length?`${d.shots.length} shot${d.shots.length>1?"s":""} · ${done} done`:"Plan what to record and what the editor should add, section by section."}</div>`;
+  const groups=[...d.sections.map(s=>({id:s.id,name:s.name})), {id:null,name:"General"}];
   groups.forEach(gr=>{
     const list=d.shots.filter(x=>(x.sec||null)===gr.id || (gr.id===null && !d.sections.some(s=>s.id===x.sec)));
     if(gr.id===null && !list.length) return;
     h+=`<div class="shot-grp"><div class="shot-head"><h3>${esc(gr.name||"Section")}</h3><span class="meta">${list.length||""}</span></div>
-      ${list.map(x=>`<div class="shot ${x.done?"done":""}"><input type="checkbox" ${x.done?"checked":""} data-sf="shot-done" data-id="${x.id}" aria-label="Done">
-        <select data-sf="shot-kind" data-id="${x.id}" aria-label="Shot type">${SHOT_KINDS.map(k=>`<option ${x.kind===k?"selected":""}>${k}</option>`).join("")}</select>
-        <input class="shot-desc" value="${esc(x.desc)}" data-sf="shot-desc" data-id="${x.id}" placeholder="What's in the shot?" aria-label="Shot description">
-        <button class="icon-btn" data-a="sd-shot-del" data-id="${x.id}" title="Remove shot" aria-label="Remove shot">✕</button></div>`).join("")}
+      ${list.map(shotRow).join("")}
       <button class="btn sm ghost" data-a="sd-shot-add" data-id="${gr.id||""}" style="align-self:flex-start">+ Add shot</button></div>`;
   });
   return h;
 }
 function shotsText(it,d){
-  const lines=[`Shot list: ${pickedTitle(d,it)}`, ""];
-  const groups=[...d.sections.map(s=>({id:s.id,name:s.name})), {id:null,name:"General"}];
-  groups.forEach(gr=>{ const list=d.shots.filter(x=>(x.sec||null)===gr.id || (gr.id===null && !d.sections.some(s=>s.id===x.sec))); if(!list.length) return;
-    lines.push(gr.name.toUpperCase()); list.forEach(x=>lines.push(`[${x.done?"x":" "}] ${x.kind}: ${x.desc}`)); lines.push(""); });
-  return lines.join("\n").trim();
+  const out=[`Shot list: ${pickedTitle(d,it)}`, ""];
+  d.sections.forEach(sec=>{
+    const lines=splitLines(sec.text), keys=new Set(lines.map(lineKey)), part=[];
+    lines.forEach(l=>{ const list=d.shots.filter(x=>x.sec===sec.id && x.line===lineKey(l)); if(!list.length) return;
+      part.push(`"${l}"`); list.forEach(x=>part.push(`  [${x.done?"x":" "}] ${x.kind}: ${x.desc}`)); });
+    const loose=d.shots.filter(x=>x.sec===sec.id && !keys.has(x.line));
+    if(loose.length){ if(part.length) part.push("Also:"); loose.forEach(x=>part.push(`  [${x.done?"x":" "}] ${x.kind}: ${x.desc}`)); }
+    if(part.length){ out.push(sec.name.toUpperCase(), ...part, ""); }
+  });
+  const general=d.shots.filter(x=>!d.sections.some(s=>s.id===x.sec));
+  if(general.length){ out.push("GENERAL"); general.forEach(x=>out.push(`  [${x.done?"x":" "}] ${x.kind}: ${x.desc}`)); }
+  return out.join("\n").trim();
 }
 
 /* packaging tab */
+// Up to 3 thumbnail versions; the picked one is also kept in d.thumb.img for everything else that shows a thumbnail.
+function thumbList(d){
+  if(!Array.isArray(d.thumbs)) d.thumbs=[];
+  if(!d.thumbs.length && d.thumb?.img) d.thumbs=[{id:uid(), img:d.thumb.img}];
+  if(!d.thumbs.some(x=>x.id===d.thumbPick)) d.thumbPick=d.thumbs[0]?.id||null;
+  d.thumb=d.thumb||{img:"",concept:"",text:""}; d.thumb.img=d.thumbs.find(x=>x.id===d.thumbPick)?.img||"";
+  return d.thumbs;
+}
+const TV="ABC";
 function sdPackageTab(it,d){
+  const tl=thumbList(d); if(!tl.some(x=>x.id===studio.tv)) studio.tv=d.thumbPick;
+  const cur=tl.find(x=>x.id===studio.tv);
   let h=`<div class="sd-grid pk"><div class="sd-main">
     <div class="card"><div class="card-top"><h3>Title options</h3><button class="btn sm" data-a="sd-ai" data-v="titles">✦ Suggest titles</button></div>
       <div class="ttl-list">${d.titles.map(t=>{ const n=t.text.length;
@@ -2250,15 +2455,21 @@ function sdPackageTab(it,d){
       ${studio.ai?.mode==="titles"?aiTitles(studio.ai):""}
       <div class="row"><button class="btn sm" data-a="sd-title-add" ${d.titles.length>=10?"disabled":""}>+ Add title</button><span class="hint">Pick one to preview. Over 60 characters can get cut off on phones.</span></div></div>
     <div class="card"><div class="card-top"><h3>Feed preview</h3>
-      <div class="seg mini" role="group" aria-label="Where">${[["home","Home"],["search","Search"],["phone","Phone"]].map(([k,l])=>`<button data-a="sd-feed" data-v="${k}" aria-pressed="${studio.feed===k}">${l}</button>`).join("")}</div></div>
-      ${feedHtml(it,d)}
+      <div class="seg mini" role="group" aria-label="Where">${[["home","Home"],["search","Search"],["phone","Phone"],...(tl.length>1?[["compare","Compare"]]:[])].map(([k,l])=>`<button data-a="sd-feed" data-v="${k}" aria-pressed="${studio.feed===k}">${l}</button>`).join("")}</div></div>
+      ${tl.length>1&&studio.feed!=="compare"?`<div class="tv-switch"><span class="note">Showing thumbnail</span><div class="seg mini" role="group" aria-label="Thumbnail version">${tl.map((x,i)=>`<button data-a="sd-tv-sel" data-id="${x.id}" aria-pressed="${x.id===studio.tv}">${TV[i]}</button>`).join("")}</div></div>`:""}
+      ${studio.feed==="compare"&&tl.length>1?compareHtml(it,d):feedHtml(it,d)}
       <div class="row"><span class="toolbar"><button class="btn sm" data-a="sd-feed-dark">${studio.feedDark?"Light":"Dark"} mode</button><button class="btn sm" data-a="sd-feed-move">Move mine</button><button class="btn sm ghost" data-a="sd-feed-find">Which one is mine?</button></span>
-      <span class="hint">${(chData.data?.videos||[]).length||(ideas.scan?.outliers||[]).length?"Next to real videos from channels you watch and your last scan.":"Watch channels or run a scan in the Research tab to see real videos here."}</span></div></div></div>
-    <aside class="sd-side"><div class="card"><h3>Thumbnail</h3>
-      <div class="thumb-box">${d.thumb?.img?`<img src="${esc(d.thumb.img)}" alt="Your thumbnail">`:`<span class="note">No image yet</span>`}</div>
-      <div class="toolbar"><label class="btn sm file-btn">${d.thumb?.img?"Replace image":"Upload image"}<input type="file" accept="image/*" data-sf="thumb-file" hidden></label>
-        ${d.thumb?.img?`<button class="btn sm ghost" data-a="sd-thumb-del">Remove</button>`:""}</div>
-      ${d.thumb?.img?`<div class="small-check"><div class="un-kicker">At phone size</div><img src="${esc(d.thumb.img)}" alt="" class="tiny"></div>`:""}
+      <span class="hint">${(chData.data?.videos||[]).length||(ideas.scan?.outliers||[]).length?"Next to real videos from channels you watch and your last scan.":"Watch channels or run a scan in the Research tab to see real videos here."}</span></div></div>
+    ${uploadKit(it,d)}</div>
+    <aside class="sd-side"><div class="card"><h3>Thumbnails</h3>
+      <div class="tv-row">${tl.map((x,i)=>`<button class="tv ${x.id===studio.tv?"sel":""}" data-a="sd-tv-sel" data-id="${x.id}" aria-label="Thumbnail ${TV[i]}"><img src="${esc(x.img)}" alt=""><span class="tv-l">${TV[i]}${x.id===d.thumbPick?" ★":""}</span></button>`).join("")}
+        ${tl.length<3?`<label class="tv add file-btn"><span>+ ${tl.length?"Add another":"Upload"}</span><input type="file" accept="image/*" data-sf="thumb-file" hidden></label>`:""}</div>
+      ${cur?`<div class="thumb-box"><img src="${esc(cur.img)}" alt="Thumbnail ${TV[tl.indexOf(cur)]}"></div>
+        <div class="toolbar">${cur.id===d.thumbPick?`<span class="pill">★ Chosen</span>`:`<button class="btn sm primary" data-a="sd-tv-pick" data-id="${cur.id}">Use this one</button>`}
+          <label class="btn sm file-btn">Replace<input type="file" accept="image/*" data-sf="thumb-file-replace" hidden></label>
+          <button class="btn sm ghost" data-a="sd-thumb-del" data-id="${cur.id}">Remove</button></div>
+        <div class="small-check"><div class="un-kicker">At phone size</div><div class="tiny-row">${tl.map((x,i)=>`<span><img src="${esc(x.img)}" alt="" class="tiny"><em>${TV[i]}</em></span>`).join("")}</div></div>`
+      :`<div class="thumb-box"><span class="note">No image yet</span></div>`}
       <div class="field"><label for="sd-tc">Concept</label><textarea id="sd-tc" data-sf="thumb-concept" placeholder="Focal point, emotion, colors, what makes it pop">${esc(d.thumb?.concept||"")}</textarea></div>
       <div class="field"><label for="sd-tt">Text on the thumbnail</label><input id="sd-tt" data-sf="thumb-text" value="${esc(d.thumb?.text||"")}" placeholder="2–4 words, or none">
         <span class="hint" data-ttwarn ${words(d.thumb?.text)>4?"":"hidden"}>More than 4 words is hard to read at phone size.</span></div>
@@ -2270,9 +2481,43 @@ function aiTitles(ai){
   if(ai.err) return `<div class="ai-box"><span class="note err">${esc(ai.err)}</span><button class="btn sm ghost" data-a="sd-ai-close" style="align-self:flex-start">Close</button></div>`;
   return `<div class="ai-box"><div class="un-kicker">Suggestions</div>${ai.items.map((x,i)=>`<div class="ai-opt"><div><div class="ai-t">${esc(x.text)}</div>${x.why?`<div class="note">${esc(x.why)}</div>`:""}</div><button class="btn sm" data-a="sd-ai-use" data-v="${i}">Add</button></div>`).join("")}<button class="btn sm ghost" data-a="sd-ai-close" style="align-self:flex-start">Close</button></div>`;
 }
+// Every thumbnail version side by side, same title, at real feed size, so they can be judged against each other.
+// Chapters from the script: each section with words becomes a chapter at its estimated start time.
+function autoChapters(d){
+  const wpm=d.wpm||150; let t=0; const out=[];
+  d.sections.forEach(s=>{ const w=words(s.text); if(!w) return; out.push({t:Math.floor(t), name:(s.name||"Section").trim()}); t+=w/wpm*60; });
+  return { list:out, total:t };
+}
+function chapterText(d){ const c=autoChapters(d); return c.list.map((x,i)=>`${i===0?"0:00":mmss(x.t)} ${x.name}`).join("\n"); }
+function chapterWarn(text){
+  const rows=String(text||"").split("\n").map(l=>l.trim()).filter(Boolean), secs=rows.map(l=>{ const m=l.match(/^(\d+):(\d{2})(?::(\d{2}))?/); return m?(m[3]!=null?(+m[1])*3600+(+m[2])*60+(+m[3]):(+m[1])*60+(+m[2])):null; });
+  if(!rows.length) return "";
+  if(secs.some(x=>x==null)) return "Each chapter line needs to start with a time, like 1:05.";
+  if(secs[0]!==0) return "YouTube needs the first chapter to start at 0:00.";
+  if(rows.length<3) return "YouTube shows chapters only when there are at least 3.";
+  for(let i=1;i<secs.length;i++) if(secs[i]-secs[i-1]<10) return "Each chapter needs to be at least 10 seconds long.";
+  return "";
+}
+function uploadKit(it,d){
+  const desc=d.desc ?? (state.descTpl||""), chap=d.chapters ?? chapterText(d), warn=chapterWarn(chap);
+  return `<div class="card"><div class="card-top"><h3>Description and chapters</h3></div>
+    <div class="field"><label for="sd-desc">Description</label><textarea id="sd-desc" data-sf="desc" rows="5" placeholder="What the video is about, links, socials…">${esc(desc)}</textarea>
+      <span class="row"><span class="hint">Links and socials you reuse? Save them as your starting point for every video.</span><button class="btn sm ghost" data-a="sd-desc-tpl">Save as my default</button></span></div>
+    <div class="field"><label for="sd-chap">Chapters</label><textarea id="sd-chap" data-sf="chapters" rows="${Math.max(3,chap.split("\n").length)}" class="mono-ta">${esc(chap)}</textarea>
+      <span class="row"><span class="hint" data-chapwarn>${warn?`<b class="warn-t">${esc(warn)}</b>`:"Times are estimated from your script. Fix them after the final edit."}</span><button class="btn sm ghost" data-a="sd-chap-reset">Recalculate from script</button></span></div>
+    <div class="toolbar"><button class="btn primary" data-a="sd-copy-desc">Copy description + chapters</button><button class="btn" data-a="sd-copy-title">Copy title</button></div></div>`;
+}
+function compareHtml(it,d){
+  const tl=thumbList(d), sec=scriptSec(d), title=pickedTitle(d,it), ch=state.channel?.title||"Your channel";
+  return `<div class="yt-feed home ${studio.feedDark?"dark":""} cmp"><div class="yt-wrap">${tl.map((x,i)=>`<div class="yt-c"><div class="yt-th"><img src="${esc(x.img)}" alt="">${sec>0?`<span class="yt-len">${mmss(sec)}</span>`:""}</div>
+    <div class="yt-info"><span class="yt-av">${state.channel?.thumbnail&&okImg(state.channel.thumbnail)?`<img src="${esc(state.channel.thumbnail)}" alt="" referrerpolicy="no-referrer">`:esc(ch.charAt(0).toUpperCase())}</span>
+    <div class="yt-tx"><div class="yt-t">${esc(title)}</div><div class="yt-m">${esc(ch)}</div></div></div>
+    <div class="cmp-foot"><b>${TV[i]}</b>${x.id===d.thumbPick?`<span class="pill">★ Chosen</span>`:`<button class="btn sm" data-a="sd-tv-pick" data-id="${x.id}">Choose</button>`}</div></div>`).join("")}</div></div>`;
+}
 function feedHtml(it,d){
   const sec=scriptSec(d), med=ideas.latest?.benchmarks?.medianViews;
-  const mine={ mine:true, title:pickedTitle(d,it), thumb:d.thumb?.img||"", ch:state.channel?.title||"Your channel", av:state.channel?.thumbnail||"", meta:med?`${shortNum(med)} views · 1 day ago`:"1 day ago", len:sec>0?mmss(sec):"", ph:d.thumb?.text||"" };
+  const view=(thumbList(d).find(x=>x.id===studio.tv)||{}).img||d.thumb?.img||"";
+  const mine={ mine:true, title:pickedTitle(d,it), thumb:view, ch:state.channel?.title||"Your channel", av:state.channel?.thumbnail||"", meta:med?`${shortNum(med)} views · 1 day ago`:"1 day ago", len:sec>0?mmss(sec):"", ph:d.thumb?.text||"" };
   const watched=(chData.data?.videos||[]).filter(v=>chData.data.channels.some(c=>c.id===v.channelId && c.kind==="watch")).sort((a,b)=>(b.score||0)-(a.score||0))
     .map(v=>{ const c=chById(v.channelId)||{}; return { title:v.title, thumb:okImg(v.thumb)?v.thumb:"", ch:c.title||"", av:c.thumbnail||"", meta:`${shortNum(v.views)} views · ${ago(v.publishedAt)}`, len:v.seconds?dur(v.seconds):"" }; });
   const outs=[...watched, ...(ideas.scan?.outliers||[]).map(o=>({ title:o.title, thumb:okImg(o.thumb)?o.thumb:"", ch:o.channelTitle||"", av:"", meta:`${shortNum(o.views)} views · ${ago(o.publishedAt)}`, len:o.seconds?dur(o.seconds):"" }))];
@@ -2290,6 +2535,50 @@ function feedHtml(it,d){
 }
 
 /* details tab */
+/* results tab: how the published video is doing, checkpoints, and a short review */
+const ytHist={};
+async function loadHist(vid){
+  if(ytHist[vid]) return; ytHist[vid]={loading:true};
+  if(demo || !sb || !me){ const v=(chData.data?.videos||[]).find(x=>x.id===vid); const out=[];
+    if(v){ const p=new Date(v.publishedAt); for(let k=0;k<=Math.floor(v.ageDays);k++){ const dd=new Date(p); dd.setDate(p.getDate()+k); const base=chById(v.channelId)?.baseline||v.views; out.push({day:dkey(dd), views:Math.min(v.views, Math.round(base*curveAt(k)*(v.score||1)))}); } }
+    ytHist[vid]={snaps:out}; return; }
+  const { data, error } = await sb.from("video_snaps").select("day,views").eq("video_id", vid).order("day");
+  ytHist[vid]= error ? {snaps:[], err:error.message} : {snaps:data||[]};
+}
+function checkpoint(v, snaps, n, base){
+  const p=new Date(v.publishedAt), target=new Date(p.getFullYear(),p.getMonth(),p.getDate()+n), tk=dkey(target);
+  const usual=base?Math.round(base*curveAt(n)):null;
+  if(v.ageDays<n){ const left=Math.ceil(n-v.ageDays); return {label:`After ${n===1?"1 day":n+" days"}`, val:null, note:`in ${left} day${left===1?"":"s"}`, usual}; }
+  const s=snaps.find(x=>x.day>=tk);
+  if(!s || (snaps[0] && snaps[0].day>tk && (new Date(snaps[0].day)-target)>2*86400000)) return {label:`After ${n===1?"1 day":n+" days"}`, val:null, note:"not tracked yet", usual};
+  return {label:`After ${n===1?"1 day":n+" days"}`, val:s.views, usual};
+}
+function sdResultsTab(g,it,d){
+  const v=ytVideo(it);
+  if(!v){
+    const ups=myUploads().filter(x=>!itemByYt(x.id)).sort((a,b)=>new Date(b.publishedAt)-new Date(a.publishedAt));
+    return `<div class="card sd-details"><h3>Not linked to a YouTube video yet</h3>
+      <div class="note">When your channel posts a video with a matching title, it links here by itself and shows how it's doing.${chData.data?"":" Connect your channel to turn this on."}</div>
+      ${ups.length?`<div class="field"><label for="sd-ytpick">Or pick it from your recent uploads</label><div class="ms-add"><select id="sd-ytpick">${ups.map(x=>`<option value="${esc(x.id)}">${esc(x.title)} · ${esc(ago(x.publishedAt))}</option>`).join("")}</select><button class="btn" data-a="sd-yt-link">Link</button></div></div>`:""}</div>`;
+  }
+  if(!ytHist[v.id]) loadHist(v.id).then(()=>{ if(studio?.tab==="results") renderStudio(); });
+  const snaps=ytHist[v.id]?.snaps||[], c=chById(v.channelId)||{}, base=c.baseline||0;
+  const cps=[1,7,30].map(n=>checkpoint(v,snaps,n,base)), s=v.score, cls=s==null?"":s>=1.5?"hot":s<0.75?"low":"ok";
+  const r=d.review||{};
+  return `<div class="sd-grid"><div class="sd-main">
+    <div class="card res-top"><a class="res-th" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">${thumbHtml(v.thumb, v.title, v.seconds?dur(v.seconds):"")}</a>
+      <div class="res-tx"><b>${esc(v.title)}</b><span class="note">Published ${esc(new Date(v.publishedAt).toLocaleDateString(undefined,{month:"short",day:"numeric"}))} · ${esc(ago(v.publishedAt))}</span>
+      <span class="row" style="justify-content:flex-start"><span class="pace ${cls}">${s==null?"Too new to tell":paceLabel(s)}</span><a class="note" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">Open on YouTube ↗</a></span></div></div>
+    <div class="card"><div class="res-stats"><div><b>${fmt(v.views)}</b><span>views</span></div><div><b>${v.likes!=null?fmt(v.likes):"–"}</b><span>likes</span></div><div><b>${v.comments!=null?fmt(v.comments):"–"}</b><span>comments</span></div></div></div>
+    <div class="card"><h3>Checkpoints</h3><div class="res-stats cp">${cps.map(x=>`<div><span class="lab">${x.label}</span><b>${x.val!=null?fmt(x.val):"–"}</b>
+      <span>${x.val!=null&&x.usual?`${x.val>=x.usual?"▲":"▼"} vs about ${shortNum(x.usual)} usual`:x.note||(x.usual?`about ${shortNum(x.usual)} usual`:"")}</span></div>`).join("")}</div>
+      <div class="note">"Usual" is what your recent videos typically have by that point. Checkpoints fill in from the day your channel started being tracked.</div></div></div>
+    <aside class="sd-side"><div class="card"><h3>How did it go?</h3>
+      ${v.ageDays<7?`<div class="note">Best written after the first week. Here's the space for it.</div>`:""}
+      <div class="field"><label for="rv-w">What worked</label><textarea id="rv-w" data-sf="rv-worked" placeholder="Title, hook, topic, thumbnail…">${esc(r.worked||"")}</textarea></div>
+      <div class="field"><label for="rv-c">What I'd change next time</label><textarea id="rv-c" data-sf="rv-change" placeholder="Pacing, length, packaging…">${esc(r.change||"")}</textarea></div></div>
+      <button class="btn sm ghost" data-a="sd-yt-unlink" style="align-self:flex-start">Unlink this YouTube video</button></aside></div>`;
+}
 function sdDetailsTab(g,it){
   const fin=it.stage>=g.stages.length;
   return `<div class="card sd-details">
@@ -2299,8 +2588,165 @@ function sdDetailsTab(g,it){
     <div class="field"><label for="sd-notes2">Notes</label><textarea id="sd-notes2" data-sf="det-notes" placeholder="Angle, outline, references, reminders…">${esc(it.notes||"")}</textarea></div>
     <div class="field"><label for="sd-link">Outside link (optional)</label><input id="sd-link" type="url" inputmode="url" value="${esc(it.script||"")}" data-sf="det-link" placeholder="Drive folder, Frame.io, or a script written elsewhere"></div>
     ${it.source?.title?`<div class="note">Idea from: ${it.source.id?`<a href="https://www.youtube.com/watch?v=${esc(it.source.id)}" target="_blank" rel="noopener">${esc(it.source.title)}</a>`:esc(it.source.title)}</div>`:""}
-    <div class="sheet-foot"><button class="btn ${sdConfirmDel?"danger":"ghost"}" data-a="sd-del">${sdConfirmDel?"Tap again to delete this video":"Delete video"}</button><span class="hint">Changes save as you type.</span></div></div>`;
+    <div class="sheet-foot"><button class="btn ${sdConfirmDel?"danger":"ghost"}" data-a="sd-del">${sdConfirmDel?"Tap again to delete this video":"Delete video"}</button><span class="hint">Changes save as you type.</span></div></div>
+    ${it.idea?"":`<div class="sd-share">${shareCard(it)}</div>`}`;
 }
+
+/* editor link: a read-only page for your editor, plus the notes they leave */
+const shareInfo = {}, editorNotes = {};
+async function callShare(body){
+  const { data, error } = await sb.functions.invoke("share", { body });
+  if(error){ let msg=error.message; try{ const j=await error.context.json(); if(j?.error) msg=j.error; }catch(e){}
+    if(/Failed to send|non-2xx/i.test(msg) && !/link|Sign in/i.test(msg)) msg="Editor links aren't set up in Supabase yet (deploy the \"share\" function)."; throw new Error(msg); }
+  if(data?.error) throw new Error(data.error);
+  return data;
+}
+const shareUrl = tok => location.origin+location.pathname+"#share="+encodeURIComponent(tok);
+const openNotes = iid => (editorNotes[iid]||[]).filter(n=>!n.done).length;
+function demoNotes(it){
+  if(!it?.label?.startsWith("Example: Video 1")) return [];
+  const ago=h=>new Date(Date.now()-h*3600000).toISOString();
+  return [{id:"dn1", author:"Sam (editor)", at_time:"0:12", body:"Can you re-record the second hook line? There's a mouse click over it.", done:false, created_at:ago(20)},
+    {id:"dn2", author:"Sam (editor)", at_time:"", body:"Do you have the timelapse of the walls going up? I need it for the intro.", done:false, created_at:ago(3)}];
+}
+async function loadShare(iid, it, force){
+  if(!force && (shareInfo[iid]?.loaded || shareInfo[iid]?.busy)) return;
+  shareInfo[iid]={...(shareInfo[iid]||{}), busy:true};
+  if(demo || !sb || !me){ shareInfo[iid]={loaded:true, token:shareInfo[iid].token||null}; if(!editorNotes[iid]) editorNotes[iid]=demoNotes(it); }
+  else{
+    try{
+      const r=await callShare({action:"status", videoId:iid}); shareInfo[iid]={loaded:true, token:r.token||null};
+      const { data, error } = await sb.from("share_notes").select("id,author,at_time,body,done,created_at").eq("video_id", iid).order("created_at");
+      editorNotes[iid]=error?[]:(data||[]);
+    }catch(e){ shareInfo[iid]={loaded:true, err:e.message}; editorNotes[iid]=editorNotes[iid]||[]; }
+  }
+  if(studio?.iid===iid) renderStudio();
+}
+function shareCard(it){
+  const s=shareInfo[it.id]||{}, notes=editorNotes[it.id]||[];
+  const sorted=[...notes.filter(n=>!n.done), ...notes.filter(n=>n.done)];
+  let h=`<div class="card share-card"><div class="card-top"><h3>Editor link</h3></div>
+    <p class="note">Send this to your editor. They can read the script, the shot list for each line and the thumbnail plan, and leave you notes. No account needed, and they can't change anything.</p>`;
+  if(!s.loaded) h+=`<div class="note">Loading…</div>`;
+  else if(s.err) h+=`<div class="note err">${esc(s.err)}</div><button class="btn sm" data-a="sd-share-retry" style="align-self:flex-start">Try again</button>`;
+  else if(s.token) h+=`<div class="share-row"><span class="field share-url"><input readonly value="${esc(shareUrl(s.token))}" aria-label="Editor link" onclick="this.select()"></span>
+      <button class="btn primary" data-a="sd-share-copy">Copy link</button><a class="btn" href="${esc(shareUrl(s.token))}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">Open</a></div>
+      <button class="link-btn" data-a="sd-share-off" style="align-self:flex-start">Turn off this link</button>`;
+  else h+=`<button class="btn primary" data-a="sd-share-create" ${s.busy?"disabled":""} style="align-self:flex-start">${s.busy?"Creating…":"Create editor link"}</button>`;
+  h+=`</div><div class="card"><div class="card-top"><h3>Notes from your editor${openNotes(it.id)?` <span class="sd-count">${openNotes(it.id)}</span>`:""}</h3>
+    ${s.token||notes.length?`<button class="btn sm ghost" data-a="sd-notes-refresh">Refresh</button>`:""}</div>`;
+  if(!notes.length) h+=`<div class="note">${s.token?"No notes yet. They show up here when your editor leaves one.":"Notes your editor leaves on the link show up here."}</div>`;
+  else h+=`<div class="enotes">${sorted.map(n=>`<div class="enote ${n.done?"done":""}">
+      <div class="en-head"><b>${esc(n.author||"Editor")}</b>${n.at_time?`<span class="en-time">at ${esc(n.at_time)}</span>`:""}<span class="meta">${esc(ago(n.created_at))}</span></div>
+      <div class="en-body">${esc(n.body)}</div>
+      <div class="en-acts"><button class="btn sm ${n.done?"ghost":""}" data-a="sd-note-done" data-id="${esc(String(n.id))}">${n.done?"Reopen":"Mark fixed"}</button>
+      <button class="icon-btn" data-a="sd-note-del" data-id="${esc(String(n.id))}" title="Delete note" aria-label="Delete note">✕</button></div></div>`).join("")}</div>`;
+  return h+`</div>`;
+}
+async function shareAction(a, t, it){
+  const iid=it.id, s=shareInfo[iid]||(shareInfo[iid]={});
+  const live=!(demo || !sb || !me);
+  if(a==="sd-share-retry"){ shareInfo[iid]={}; loadShare(iid, it, true); return; }
+  if(a==="sd-share-create"){
+    s.busy=true; renderStudio();
+    try{ s.token = live ? (await callShare({action:"create", videoId:iid})).token : "demo"; s.err=null; }
+    catch(e){ s.err=e.message; }
+    s.busy=false; s.loaded=true; renderStudio();
+    if(s.token){ copyText(shareUrl(s.token), "Editor link created and copied"); }
+    return;
+  }
+  if(a==="sd-share-copy"){ copyText(shareUrl(s.token), "Editor link copied"); return; }
+  if(a==="sd-share-off"){
+    if(t.dataset.sure!=="1"){ t.dataset.sure="1"; t.textContent="Tap again: the old link stops working"; t.style.color="var(--danger)"; return; }
+    try{ if(live) await callShare({action:"revoke", videoId:iid}); s.token=null; toast("Link turned off. Your editor's notes are kept."); }
+    catch(e){ toast(e.message); }
+    renderStudio(); return;
+  }
+  if(a==="sd-notes-refresh"){ toast("Checking for notes…"); await loadShare(iid, it, true); return; }
+  const list=editorNotes[iid]||[], n=list.find(x=>String(x.id)===t.dataset.id); if(!n) return;
+  if(a==="sd-note-done"){ n.done=!n.done; renderStudio(); if(live){ const { error } = await sb.from("share_notes").update({done:n.done}).eq("id", n.id); if(error) toast("Couldn't save that. Check your connection."); } return; }
+  if(a==="sd-note-del"){ editorNotes[iid]=list.filter(x=>x!==n); renderStudio(); if(live){ const { error } = await sb.from("share_notes").delete().eq("id", n.id); if(error) toast("Couldn't delete that note."); } return; }
+}
+
+/* the page your editor sees: #share=TOKEN */
+const isShare = () => /^#share=/.test(location.hash);
+let sp = null;
+function demoShareData(){
+  const it={label:"Example: Video 1"}, d=demoScript(it); thumbList(d);
+  return { video:{ title:pickedTitle(d,it), label:it.label, due:daysFromNow(5), stage:"Edit", channel:"Example channel", wpm:d.wpm,
+    sections:d.sections, shots:d.shots, thumb:d.thumb }, notes:demoNotes(it) };
+}
+async function openSharePage(){
+  let tok=""; try{ tok=decodeURIComponent(location.hash.slice(7)); }catch(e){}
+  if(sp?.token===tok && (sp.data||sp.busy)) { renderSharePage(); return; }
+  let name=""; try{ name=localStorage.getItem("cb-editor-name")||""; }catch(e){}
+  sp={token:tok, busy:true, name, onlyMissing:false};
+  renderSharePage();
+  try{ sp.data = (tok==="demo" || !sb) ? demoShareData() : await callShare({action:"get", token:tok}); }
+  catch(e){ sp.err=e.message || "This link didn't open."; }
+  sp.busy=false; if(isShare()) renderSharePage();
+}
+function renderSharePage(){
+  const el=document.getElementById("legal"); if(!sp || !isShare()) return;
+  if(sp.busy){ el.innerHTML=`<div class="note">Opening…</div>`; return; }
+  if(sp.err || !sp.data){ el.innerHTML=`<h1>This link doesn't work</h1><p class="note">${esc(sp.err||"")}</p><p class="note">Ask the creator for a new link.</p>`; return; }
+  const v=sp.data.video, notes=sp.data.notes||[], d={sections:v.sections||[], shots:v.shots||[], titles:[], wpm:v.wpm||150};
+  const total=scriptSec(d), cov=lineCoverage(d);
+  let h=`<div class="sp-kicker">${esc(v.channel||"Creator Board")} · Editor view${v.stage?` · ${esc(v.stage)}`:""}${v.due?` · due ${esc(new Date(v.due+"T00:00:00").toLocaleDateString(undefined,{month:"short",day:"numeric"}))}`:""}</div>
+    <h1>${esc(v.title)}</h1>
+    <div class="sp-stats"><span>About ${mmss(total)} long</span><span>${cov.covered} of ${cov.total} lines have footage</span><span>${d.shots.length} shot${d.shots.length===1?"":"s"}</span>${notes.length?`<a href="#sp-notes" data-sp="jump">${notes.length} note${notes.length===1?"":"s"}</a>`:""}</div>
+    <div class="sp-bar"><button class="btn" data-sp="copy" ${d.shots.length?"":"disabled"}>Copy shot list</button>
+      <label class="check"><input type="checkbox" data-sp="missing" ${sp.onlyMissing?"checked":""}><span>Only lines without footage</span></label></div>`;
+  let secs="";
+  d.sections.forEach(sec=>{
+    const lines=splitLines(sec.text); if(!lines.length) return;
+    const keys=new Set(lines.map(lineKey));
+    const rows=lines.map(l=>{ const k=lineKey(l), list=d.shots.filter(x=>x.sec===sec.id && x.line===k);
+      if(sp.onlyMissing && list.length) return "";
+      return `<div class="ln ${list.length?"":"missing"}"><div class="ln-text">${esc(l)}</div><div class="ln-shots">${list.length?list.map(x=>`<div class="sp-shot ${x.done?"done":""}"><span class="sp-kind">${esc(x.kind||"Shot")}</span><span>${esc(x.desc||"")}</span>${x.done?`<span class="meta">recorded</span>`:""}</div>`).join(""):`<span class="meta">No footage planned</span>`}</div></div>`; }).join("");
+    const loose=sp.onlyMissing?[]:d.shots.filter(x=>x.sec===sec.id && !keys.has(x.line));
+    if(!rows && !loose.length) return;
+    secs+=`<section class="shot-grp"><div class="shot-head"><h3>${esc(sec.name||"Section")}</h3><span class="meta">${mmss(words(sec.text)/(d.wpm||150)*60)}</span></div>${rows}
+      ${loose.length?`<div class="loose"><div class="note">Other shots for this section</div>${loose.map(x=>`<div class="sp-shot ${x.done?"done":""}"><span class="sp-kind">${esc(x.kind||"Shot")}</span><span>${esc(x.desc||"")}</span></div>`).join("")}</div>`:""}</section>`;
+  });
+  const general=sp.onlyMissing?[]:d.shots.filter(x=>!d.sections.some(s=>s.id===x.sec));
+  if(general.length) secs+=`<section class="shot-grp"><div class="shot-head"><h3>General</h3></div>${general.map(x=>`<div class="sp-shot ${x.done?"done":""}"><span class="sp-kind">${esc(x.kind||"Shot")}</span><span>${esc(x.desc||"")}</span></div>`).join("")}</section>`;
+  h+=`<h2>Script and footage</h2>${secs||`<div class="note">${sp.onlyMissing?"Every line has footage planned.":"The script is empty so far."}</div>`}`;
+  const th=v.thumb||{};
+  if(th.img || th.concept || th.text) h+=`<h2>Thumbnail plan</h2><div class="card sp-thumb">${okImg(th.img)?`<img src="${esc(th.img)}" alt="Thumbnail">`:""}<div>
+    ${th.concept?`<p><b>Idea:</b> ${esc(th.concept)}</p>`:""}${th.text?`<p><b>Text on it:</b> ${esc(th.text)}</p>`:""}</div></div>`;
+  h+=`<h2 id="sp-notes">Notes for the creator</h2>
+    <form class="card sp-form" data-sp-form>
+      <div class="two"><div class="field"><label for="sp-name">Your name</label><input id="sp-name" maxlength="40" value="${esc(sp.name||"")}" placeholder="Sam (editor)"></div>
+      <div class="field"><label for="sp-time">Time in the video (optional)</label><input id="sp-time" maxlength="12" placeholder="1:23" inputmode="numeric"></div></div>
+      <div class="field"><label for="sp-body">Note</label><textarea id="sp-body" maxlength="1000" placeholder="What needs a re-record, a missing clip, a question…" required></textarea></div>
+      <div class="sheet-foot"><button class="btn primary" type="submit" ${sp.sending?"disabled":""}>${sp.sending?"Sending…":"Send note"}</button><span class="note err" id="sp-msg">${esc(sp.msg||"")}</span></div>
+    </form>
+    ${notes.length?`<div class="enotes">${[...notes].reverse().map(n=>`<div class="enote ${n.done?"done":""}"><div class="en-head"><b>${esc(n.author||"Editor")}</b>${n.at_time?`<span class="en-time">at ${esc(n.at_time)}</span>`:""}<span class="meta">${esc(ago(n.created_at))}${n.done?" · fixed":""}</span></div><div class="en-body">${esc(n.body)}</div></div>`).join("")}</div>`:""}
+    <p class="note sp-foot">Made with <a href="${esc(location.origin+location.pathname)}">Creator Board</a>. This page is read-only.</p>`;
+  el.innerHTML=h;
+}
+document.getElementById("legal").addEventListener("click", e=>{
+  const t=e.target.closest("[data-sp]"); if(!t || !sp?.data) return;
+  const v=sp.data.video;
+  if(t.dataset.sp==="copy") copyText(shotsText({label:v.title}, {sections:v.sections||[], shots:v.shots||[], titles:[]}), "Shot list copied");
+  if(t.dataset.sp==="jump"){ e.preventDefault(); document.getElementById("sp-notes")?.scrollIntoView({behavior:"smooth"}); }
+});
+document.getElementById("legal").addEventListener("change", e=>{ if(e.target.matches('[data-sp="missing"]')){ sp.onlyMissing=e.target.checked; renderSharePage(); } });
+document.getElementById("legal").addEventListener("submit", async e=>{
+  if(!e.target.matches("[data-sp-form]")) return;
+  e.preventDefault();
+  const author=document.getElementById("sp-name").value.trim(), time=document.getElementById("sp-time").value.trim(), body=document.getElementById("sp-body").value.trim();
+  if(!body) return;
+  sp.name=author; try{ localStorage.setItem("cb-editor-name", author); }catch(err){}
+  sp.sending=true; sp.msg=""; renderSharePage();
+  try{
+    let note;
+    if(sp.token==="demo" || !sb) note={id:"n"+Date.now(), author:author||"Editor", at_time:time, body, done:false, created_at:new Date().toISOString()};
+    else note=(await callShare({action:"note", token:sp.token, author, time, body})).note;
+    sp.data.notes.push(note); sp.sending=false; renderSharePage(); toast("Note sent");
+  }catch(err){ sp.sending=false; sp.msg=err.message; renderSharePage(); document.getElementById("sp-body").value=body; }
+});
 
 /* AI help */
 async function sdAI(mode, secId){
@@ -2392,6 +2838,7 @@ function studioAction(a, t){
     case "sd-close": closeStudio(); return true;
     case "sd-tab": studio.tab=t.dataset.v; studio.ai=null; sdConfirmDel=false; renderStudio(); window.scrollTo({top:0}); return true;
   }
+  if(/^sd-(share|note)/.test(a)){ shareAction(a, t, it); return true; }
   if(!d) return true;
   switch(a){
     case "sd-sec-add": d.sections.push({id:uid(),name:"New section",text:""}); sdSave(); renderStudio(); { const ins=document.querySelectorAll(".sec-name"); const l=ins[ins.length-1]; l?.focus(); l?.select(); } break;
@@ -2411,7 +2858,9 @@ function studioAction(a, t){
       if(ai.mode==="titles"){ if(d.titles.length<10){ const blank=d.titles.find(x=>!x.text.trim()); if(blank) blank.text=ai.items[i].text; else d.titles.push({id:uid(),text:ai.items[i].text}); }
         ai.items.splice(i,1); if(!ai.items.length) studio.ai=null; sdSave(); renderStudio(); break; }
       studio.ai=null; sdSave(); renderStudio(); break; }
-    case "sd-shot-add": { const sec=t.dataset.id||null; d.shots.push({id:uid(), sec, kind:"B-roll", desc:"", done:false}); sdSave(); renderStudio();
+    case "sd-shot-view": studio.shotView=t.dataset.v; renderStudio(); break;
+    case "sd-shot-add": { const sec=t.dataset.id||null, nid=uid(); d.shots.push({id:nid, sec, ...(t.dataset.line?{line:t.dataset.line}:{}), kind:"B-roll", desc:"", done:false}); sdSave(); renderStudio();
+      { const el=document.querySelector(`.shot-desc[data-id="${nid}"]`); if(el){ el.focus(); break; } }
       const ins=[...document.querySelectorAll(".shot-desc")].filter(x=>!x.value); ins[ins.length-1]?.focus(); break; }
     case "sd-shot-del": d.shots=d.shots.filter(x=>x.id!==t.dataset.id); sdSave(); renderStudio(); break;
     case "sd-copy-shots": copyText(shotsText(it,d), "Shot list copied"); break;
@@ -2422,11 +2871,21 @@ function studioAction(a, t){
     case "sd-feed-dark": studio.feedDark=!studio.feedDark; renderStudio(); break;
     case "sd-feed-move": studio.pos++; renderStudio(); break;
     case "sd-feed-find": { const me_=document.querySelector(".yt-c.me"); if(me_){ me_.classList.remove("flash"); void me_.offsetWidth; me_.classList.add("flash"); } break; }
-    case "sd-thumb-del": d.thumb.img=""; sdSave(); renderStudio(); break;
+    case "sd-thumb-del": { thumbList(d); d.thumbs=d.thumbs.filter(x=>x.id!==t.dataset.id); thumbList(d); studio.tv=d.thumbPick; if(studio.feed==="compare"&&d.thumbs.length<2) studio.feed="home"; sdSave(); renderStudio(); break; }
+    case "sd-yt-link": { const vid=document.getElementById("sd-ytpick")?.value; if(!vid) break; it.yt={id:vid}; it.ytNo=(it.ytNo||[]).filter(x=>x!==vid);
+      const v=ytVideo(it); if(v && it.stage<g.stages.length){ it.stage=g.stages.length; it.finishedAt=dkey(new Date(v.publishedAt)); }
+      state.example=false; persist(); renderStudio(); toast("Linked"); break; }
+    case "sd-yt-unlink": { if(it.yt?.id){ it.ytNo=[...(it.ytNo||[]), it.yt.id]; delete it.yt; state.example=false; persist(); renderStudio(); toast("Unlinked"); } break; }
+    case "sd-desc-tpl": state.descTpl=d.desc ?? (document.getElementById("sd-desc")?.value||""); persist(); toast("Saved. New videos start with this description"); break;
+    case "sd-chap-reset": delete d.chapters; sdSave(); renderStudio(); break;
+    case "sd-copy-desc": { const desc=(d.desc ?? (state.descTpl||"")).trim(), ch=(d.chapters ?? chapterText(d)).trim();
+      copyText([desc, ch?`Chapters\n${ch}`:""].filter(Boolean).join("\n\n"), "Description copied"); break; }
+    case "sd-copy-title": copyText(pickedTitle(d,it), "Title copied"); break;
+    case "sd-tv-sel": studio.tv=t.dataset.id; renderStudio(); break;
+    case "sd-tv-pick": d.thumbPick=t.dataset.id; thumbList(d); sdSave(); renderStudio(); toast("Chosen thumbnail updated"); break;
     case "sd-del": if(!sdConfirmDel){ sdConfirmDel=true; renderStudio(); break; }
-      g.items=g.items.filter(x=>x.id!==it.id); state.example=false; persist();
-      if(sb && me && !demo && !scriptMeta[it.id]?.err) sb.from("scripts").delete().eq("video_id", it.id).then(()=>{});
-      delete scripts[it.id]; closeStudio(); toast("Video deleted"); break;
+      { const u=boardUndo("Video deleted", ()=>{ if(sb && me && !demo && !scriptMeta[it.id]?.err) sb.from("scripts").delete().eq("video_id", it.id).then(()=>{}); });
+        g.items=g.items.filter(x=>x.id!==it.id); state.example=false; persist(); closeStudio(); u(); } break;
     default: return false;
   }
   return true;
@@ -2447,6 +2906,10 @@ document.addEventListener("input", e=>{
   if(f==="shot-desc"){ const x=d.shots.find(s=>s.id===id); if(x) x.desc=v; }
   if(f==="title"){ const x=d.titles.find(s=>s.id===id); if(x){ x.text=v; const n=document.querySelector(`[data-tn="${id}"]`); if(n){ n.textContent=v.length; n.className="ttl-n "+(v.length>70?"bad":v.length>60?"warn":""); } } }
   if(f==="thumb-concept") d.thumb.concept=v;
+  if(f==="desc") d.desc=v;
+  if(f==="rv-worked"||f==="rv-change"){ d.review={...(d.review||{}), [f==="rv-worked"?"worked":"change"]:v};
+    const done=!!(d.review.worked?.trim()||d.review.change?.trim()); if(!!it.reviewed!==done){ it.reviewed=done; state.example=false; persist(); } }
+  if(f==="chapters"){ d.chapters=v; const w=chapterWarn(v), el=document.querySelector("[data-chapwarn]"); if(el) el.innerHTML=w?`<b class="warn-t">${esc(w)}</b>`:"Times are estimated from your script. Fix them after the final edit."; }
   if(f==="thumb-text"){ d.thumb.text=v; const w=document.querySelector("[data-ttwarn]"); if(w) w.hidden=words(v)<=4; }
   sdSave();
 });
@@ -2465,11 +2928,16 @@ document.addEventListener("change", async e=>{
   if(f==="det-stage"){ it.stage=Math.min(+e.target.value, g.stages.length); state.example=false; persist(); renderStudio(); return; }
   if(f==="det-due"){ it.due=e.target.value||""; state.example=false; persist(); renderStudio(); return; }
   if(!d) return;
+  if(f==="only-missing"){ studio.onlyMissing=e.target.checked; renderStudio(); return; }
   if(f==="shot-done"){ const x=d.shots.find(s=>s.id===id); if(x){ x.done=e.target.checked; e.target.closest(".shot")?.classList.toggle("done",x.done); } }
   if(f==="shot-kind"){ const x=d.shots.find(s=>s.id===id); if(x) x.kind=e.target.value; }
   if(f==="title-pick"){ d.pick=id; sdSave(); renderStudio(); return; }
-  if(f==="thumb-file"){ const file=e.target.files?.[0]; if(!file) return;
-    try{ d.thumb.img=await readThumb(file); sdSave(); renderStudio(); toast("Thumbnail added"); }catch(err){ toast(err.message); } return; }
+  if(f==="thumb-file"||f==="thumb-file-replace"){ const file=e.target.files?.[0]; if(!file) return;
+    try{ const img=await readThumb(file); thumbList(d);
+      if(f==="thumb-file-replace"){ const x=d.thumbs.find(v=>v.id===studio.tv); if(x) x.img=img; }
+      else if(d.thumbs.length<3){ const x={id:uid(), img}; d.thumbs.push(x); studio.tv=x.id; if(d.thumbs.length===1) d.thumbPick=x.id; }
+      thumbList(d); sdSave(); renderStudio(); toast(f==="thumb-file-replace"?"Thumbnail replaced":"Thumbnail added");
+    }catch(err){ toast(err.message); } return; }
   sdSave();
 });
 document.addEventListener("keydown", e=>{
@@ -2494,13 +2962,38 @@ async function callChannels(body){
 async function loadChannels(force){
   if(chData.busy) return;
   if(!force && chData.data && Date.now()-chData.at<10*60*1000) return;
-  if(demo || !sb || !me){ chData.data=chData.data||demoChannels(); chData.at=Date.now(); if(tab==="ideas"||tab==="board") render(); return; }
+  if(demo || !sb || !me){ chData.data=chData.data||demoChannels(); chData.at=Date.now(); autoMatch(); if(tab==="ideas"||tab==="board") render(); return; }
   chData.busy=true; chData.err=null;
-  try{ chData.data=await callChannels({ action:"list", primary:state.channel?.id||"" }); chData.at=Date.now(); }
+  try{ chData.data=await callChannels({ action:"list", primary:state.channel?.id||"" }); chData.at=Date.now(); autoMatch(); }
   catch(err){ chData.err=err.message; }
   chData.busy=false; if(!studio && (tab==="ideas"||tab==="board")) render(); if(studio?.tab==="package") renderStudio();
 }
 function chById(id){ return chData.data?.channels?.find(c=>c.id===id); }
+
+/* ---------- linking pipeline videos to real uploads ---------- */
+const titleWords = t => String(t||"").toLowerCase().replace(/[^a-z0-9 ]+/g," ").split(/\s+/).filter(w=>w.length>2);
+function titleMatch(a,b){ const A=new Set(titleWords(a)), B=new Set(titleWords(b)); if(!A.size||!B.size) return 0; let i=0; A.forEach(w=>{ if(B.has(w)) i++; }); return 2*i/(A.size+B.size); }
+function myUploads(){ const d=chData.data; if(!d) return []; const mine=new Set(d.channels.filter(c=>c.kind==="mine").map(c=>c.id)); return (d.videos||[]).filter(v=>mine.has(v.channelId)); }
+function itemByYt(vid){ for(const g of pipelines()) for(const it of g.items) if(it.yt?.id===vid) return {g,it}; return null; }
+function ytVideo(it){ return it?.yt?.id ? (chData.data?.videos||[]).find(v=>v.id===it.yt.id) : null; }
+// When your channel posts a video whose title matches one in the pipeline, link them and mark it published.
+function autoMatch(){
+  const ups=myUploads(); if(!ups.length) return;
+  const taken=new Set(); pipelines().forEach(g=>g.items.forEach(it=>{ if(it.yt?.id) taken.add(it.yt.id); }));
+  const found=[];
+  for(const g of pipelines()) for(const it of g.items){
+    if(it.yt?.id || it.idea) continue;
+    let best=null, bs=0;
+    for(const v of ups){ if(taken.has(v.id) || (it.ytNo||[]).includes(v.id) || v.ageDays>60) continue;
+      const sc=Math.max(titleMatch(it.label,v.title), titleMatch(it.pubTitle,v.title)); if(sc>bs){ bs=sc; best=v; } }
+    if(best && bs>=0.6){ it.yt={id:best.id}; taken.add(best.id);
+      if(it.stage<g.stages.length){ it.stage=g.stages.length; it.finishedAt=dkey(new Date(best.publishedAt)); }
+      found.push(best.title); }
+  }
+  if(found.length){ state.example=false; persist(); toast(found.length===1?`Spotted your upload “${found[0]}” and linked it`:`Linked ${found.length} uploads to your videos`); }
+}
+const CURVE=[[0,0],[0.25,0.12],[1,0.35],[2,0.5],[3,0.58],[7,0.75],[14,0.88],[30,1]];
+function curveAt(d){ if(d>=30) return 1; for(let i=1;i<CURVE.length;i++){ const [x1,y1]=CURVE[i],[x0,y0]=CURVE[i-1]; if(d<=x1) return y0+(y1-y0)*(d-x0)/(x1-x0); } return 1; }
 function signed(n){ return n==null?"":(n>0?"+":n<0?"−":"")+shortNum(Math.abs(n)); }
 function paceLabel(s){ return s==null?"":s>=1.5?`${s>=10?Math.round(s):s.toFixed(1)}× usual`:s>=0.75?"On pace":`${s.toFixed(1)}× usual`; }
 function thumbHtml(url, title, len){
@@ -2532,9 +3025,13 @@ function boardChannels(){
   let h="";
   if(recent.length) h+=`<section><div class="sec-head"><h2>Recent uploads</h2><span class="rule"></span></div><div class="card ru-list">${recent.map(v=>{
       const c=chById(v.channelId)||{}, s=v.score, cls=s==null?"":s>=1.5?"hot":s<0.75?"low":"ok";
-      return `<a class="ch-v" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">${thumbHtml(v.thumb, v.title, v.seconds?dur(v.seconds):"")}
-        <span class="ch-vt"><b>${esc(v.title)}</b><span class="note">${others.length?esc(c.title||"")+" · ":""}${shortNum(v.views)} views · ${esc(ago(v.publishedAt))}${s!=null&&s<0.75&&v.ageDays<=3?" · slower than usual, try a new thumbnail or title":""}</span></span>
-        <span class="pace ${cls}">${s==null?"New":paceLabel(s)}</span></a>`; }).join("")}</div></section>`;
+      const lk=itemByYt(v.id), ask=lk && v.ageDays>=7 && !lk.it.reviewed;
+      const inner=`${thumbHtml(v.thumb, v.title, v.seconds?dur(v.seconds):"")}
+        <span class="ch-vt"><b>${esc(v.title)}</b><span class="note">${others.length?esc(c.title||"")+" · ":""}${shortNum(v.views)} views · ${esc(ago(v.publishedAt))}${s!=null&&s<0.75&&v.ageDays<=3?" · slower than usual, try a new thumbnail or title":""}</span>
+        ${ask?`<span class="ask">How did it go? Write what worked →</span>`:""}</span>
+        <span class="pace ${cls}">${s==null?"New":paceLabel(s)}</span>`;
+      return lk ? `<button class="ch-v ru-btn" data-a="vid-results" data-id="${lk.g.id}" data-item="${lk.it.id}">${inner}</button>`
+        : `<a class="ch-v" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">${inner}</a>`; }).join("")}</div></section>`;
   return {others:o, add, recent:h};
 }
 // Research: breakouts from watched channels (top), then changes and the watch list (bottom).
@@ -2588,7 +3085,7 @@ function videoCard(v, own){
     <div class="bo-tx"><div class="bo-t">${esc(v.title)}</div>
       <div class="note">${own?"":esc(c.title||"")+" · "}${shortNum(v.views)} views · ${esc(ago(v.publishedAt))}</div>
       <div class="row"><span class="pace ${cls}">${s==null?"Too new to tell":paceLabel(s)}</span>
-      ${own?"":`<button class="btn sm" data-a="ch-idea" data-id="${esc(v.id)}" ${chAdded.has(v.id)?"disabled":""}>${chAdded.has(v.id)?"Added":"+ Add to pipeline"}</button>`}</div>
+      ${own?"":`<button class="btn sm" data-a="ch-idea" data-id="${esc(v.id)}" ${chAdded.has(v.id)?"disabled":""}>${chAdded.has(v.id)?"Saved":"+ Save idea"}</button>`}</div>
       ${own&&s!=null&&s<0.75&&v.ageDays<=3?`<div class="note">Slower than usual. A new thumbnail or title could help.</div>`:""}</div></div>`;
 }
 function chanSheet(){
@@ -2727,7 +3224,7 @@ function scheduleBody(g){
 const calOff={};
 function calMap(g){
   const map={}, add=(k,e)=>{ (map[k]=map[k]||[]).push(e); };
-  if(g.showPipeline!==false) for(const p of pipelines()) for(const it of p.items) if(it.due){
+  if(g.showPipeline!==false) for(const p of pipelines()) for(const it of p.items) if(it.due && !it.idea){
     const fin=it.stage>=p.stages.length;
     add(it.due,{kind:"vid", label:it.label||"Untitled", fin, gid:p.id, iid:it.id, stage:fin?"Finished":p.stages[it.stage]});
   }
@@ -2918,6 +3415,10 @@ function renderSheet(){
         <span class="hint">Type a number and tap Add. Leave it empty to add ${fmt(ytSuggest(m,draft.steps))}.</span></div>
       <label class="check"><input type="checkbox" id="ytg-arc" ${draft.arc?"checked":""}><span>Show as an arc on the YouTube card</span></label>
       <div class="sheet-foot"><div class="right"><button class="btn" data-a="cancel">Cancel</button><button class="btn primary" data-a="ytg-save">Save</button></div></div>`;
+  } else if(sheet==="newvid"){
+    h=`<h3>Add a video</h3>
+      <div class="field"><label for="nv-title">Working title</label><input id="nv-title" maxlength="120" placeholder="What's the video about?" autocomplete="off"></div>
+      <div class="sheet-foot"><button class="btn" data-a="nv-idea">Save as idea</button><div class="right"><button class="btn" data-a="cancel">Cancel</button><button class="btn primary" data-a="nv-start">Start working on it</button></div></div>`;
   } else if(sheet==="video"){
     const it=draft.item, fin=it.stage>=draft.stages.length;
     h=`<h3>Video</h3>
@@ -3121,7 +3622,15 @@ function handleAction(e){
     case "adv": case "back": { const g=findGoal(id).goal, it=g.items.find(i=>i.id===t.dataset.item), prev=it.stage;
       it.stage=Math.max(0,Math.min(g.stages.length, it.stage+(a==="adv"?1:-1))); commit(); celebrate(g,it,prev); break; }
     case "pub-toggle": pubOpen[id]=!pubOpen[id]; render(); break;
-    case "clear-done": { const g=findGoal(id).goal; g.items=g.items.filter(i=>i.stage<g.stages.length); commit(); break; }
+    case "new-video": openSheet("newvid",{ gid:id }); setTimeout(()=>document.getElementById("nv-title")?.focus(),30); break;
+    case "nv-start": case "nv-idea": { const g=findGoal(draft.gid)?.goal; if(!g) break; const title=(document.getElementById("nv-title")?.value||"").trim().slice(0,120);
+      if(!title){ document.getElementById("nv-title")?.focus(); break; }
+      const it={id:uid(), label:title, stage:0, ...(a==="nv-idea"?{idea:true}:{})}; g.items.push(it); state.example=false; closeSheet(); commit();
+      if(a==="nv-idea"){ ideasOpen[g.id]=true; render(); toast("Saved to your ideas"); } else openStudio(g.id, it.id); break; }
+    case "ideas-toggle": ideasOpen[id]=!ideasOpen[id]; render(); break;
+    case "idea-start": { const {g,it}=findItem(id, t.dataset.item); if(!it) break; delete it.idea; it.stage=0; state.example=false; commit(); toast(`Started: ${it.label||"Untitled"}`); break; }
+    case "idea-del": { const {g,it}=findItem(id, t.dataset.item); if(!it) break; const u=boardUndo("Idea deleted"); g.items=g.items.filter(x=>x.id!==it.id); commit(); u(); break; }
+    case "clear-done": { const g=findGoal(id).goal, u=boardUndo("Cleared finished videos"); g.items=g.items.filter(i=>i.stage<g.stages.length||i.idea); commit(); u(); break; }
     case "quick-item": { const g=findGoal(id).goal; const d=JSON.parse(JSON.stringify(g)); d.items.push({id:uid(),label:"",stage:0}); openSheet("goal",d); setTimeout(()=>{ const ins=document.querySelectorAll(".item-edit input"); ins[ins.length-1]?.focus(); },30); break; }
     case "inline-num": startInline(t); break;
     case "sec-col": { const k=t.dataset.v, m=colMap(); m[k]=!isCollapsed(k, t.closest("section")); try{ localStorage.setItem("cb-collapsed", JSON.stringify(m)); }catch(e){} render(); break; }
@@ -3137,6 +3646,10 @@ function handleAction(e){
       const ps=pipelines();
       if(ps.length>1){ openSheet("pickpipe",{ title:i.title, n:+t.dataset.v, source:srcFor(i) }); break; }
       addIdeaToPipeline(i.title, null, srcFor(i)); markIdeaAdded(+t.dataset.v); break; }
+    case "vid-results": openStudio(id, t.dataset.item, "results"); break;
+    case "out-dismiss": { const d=state.dismissed||(state.dismissed=[]); d.push(t.dataset.v); if(d.length>300) d.splice(0,d.length-300); persist(); render(); break; }
+    case "out-undismiss": state.dismissed=[]; persist(); render(); break;
+    case "out-more": outLimit+=12; render(); break;
     case "out-add": { const o=(ideas.scan?.outliers||[]).find(x=>x.id===t.dataset.v); if(!o) break;
       addIdeaToPipeline(o.title, null, { id:o.id, title:o.title }); chAdded.add(o.id); render(); break; }
     case "vid-open": if(sheet==="calday") calSave(); openVideo(id, t.dataset.item); break;
@@ -3207,10 +3720,10 @@ function handleAction(e){
       if(isNew){ const s=state.sections.find(x=>x.id===pendingSection)||state.sections[0]; s.goals.push(draft); }
       else { const f=findGoal(draft.id); f.sec.goals[f.idx]=draft; }
       state.example=false; closeSheet(); applyAuto(); commit(); break; }
-    case "g-del": if(!confirmDel){ readGoalForm(); confirmDel=true; renderSheet(); } else { const f=findGoal(draft.id); f.sec.goals.splice(f.idx,1); closeSheet(); commit(); } break;
+    case "g-del": if(!confirmDel){ readGoalForm(); confirmDel=true; renderSheet(); } else { const f=findGoal(draft.id), u=boardUndo(`Deleted ${draft.title||"box"}`); f.sec.goals.splice(f.idx,1); closeSheet(); commit(); u(); } break;
     case "g-up": case "g-down": { const f=findGoal(id), j=f.idx+(a==="g-up"?-1:1); if(j<0||j>=f.sec.goals.length) break; [f.sec.goals[f.idx],f.sec.goals[j]]=[f.sec.goals[j],f.sec.goals[f.idx]]; commit(); break; }
     case "sec-up": case "sec-down": { const i=state.sections.findIndex(s=>s.id===id), j=i+(a==="sec-up"?-1:1); if(j<0||j>=state.sections.length) break; [state.sections[i],state.sections[j]]=[state.sections[j],state.sections[i]]; commit(); break; }
-    case "sec-del": { if(confirmSec!==id){ confirmSec=id; render(); break; } confirmSec=null; state.sections=state.sections.filter(s=>s.id!==id); if(!state.sections.length) state.sections.push({id:uid(),name:"Goals",goals:[]}); commit(); break; }
+    case "sec-del": { if(confirmSec!==id){ confirmSec=id; render(); break; } confirmSec=null; const u=boardUndo("Section deleted"); setTimeout(u,0); state.sections=state.sections.filter(s=>s.id!==id); if(!state.sections.length) state.sections.push({id:uid(),name:"Goals",goals:[]}); commit(); break; }
     case "add-sec": state.sections.push({id:uid(), name:"New section", goals:[]}); commit(); setTimeout(()=>{ const ins=document.querySelectorAll(".sec-head input"); const last=ins[ins.length-1]; last?.focus(); last?.select(); },20); break;
   }
 }
@@ -3243,6 +3756,7 @@ document.addEventListener("input", e=>{
   }
 });
 document.addEventListener("change", e=>{
+  if(e.target.dataset?.of){ state.outFilter={ len:"any", age:"any", sort:"score", ...(state.outFilter||{}), [e.target.dataset.of]:e.target.value }; outLimit=12; persist(); render(); return; }
   if(e.target.id==="g-auto" && sheet==="goal"){ readGoalForm(); if(draft.autoCount && (!draft.reset||draft.reset==="none")){ draft.reset="month"; } renderSheet(); return; }
   if(e.target.id==="un-idea"){ state.upnext={...unPrefs(), idea:e.target.checked}; commit(); return; }
   if(e.target.id==="io-days" || e.target.id==="io-shorts"){
@@ -3255,6 +3769,7 @@ document.addEventListener("input", e=>{
 });
 document.addEventListener("keydown", e=>{
   if(e.key==="Enter" && e.target.id==="g-newstep"){ e.preventDefault(); addMilestone(); return; }
+  if(e.key==="Enter" && e.target.id==="nv-title"){ e.preventDefault(); document.querySelector('[data-a="nv-start"]')?.click(); return; }
   if(e.key==="Enter" && e.target.id==="ytg-new"){ e.preventDefault(); ytgAdd(); return; }
   if(e.key==="Enter" && /^st-\d+$/.test(e.target.id||"")){ e.preventDefault(); stageOp("add", +e.target.id.slice(3)); return; }
   if(e.key==="Enter" && e.target.id==="ev-new"){ e.preventDefault(); document.querySelector('[data-a="ev-add"]')?.click(); return; }
@@ -3300,14 +3815,14 @@ function legalHtml(){
   <p>Questions: ${contact}</p>`;
 }
 function route(){
-  const legal=location.hash==="#privacy", el=document.getElementById("legal");
-  el.hidden=!legal;
-  if(legal){ if(studio) closeStudio(); el.innerHTML=legalHtml(); document.getElementById("auth").hidden=true; document.getElementById("app").hidden=true; window.scrollTo({top:0}); }
+  const share=isShare(), legal=location.hash==="#privacy" || share, el=document.getElementById("legal");
+  el.hidden=!legal; el.classList.toggle("share-page", share);
+  if(legal){ if(studio) closeStudio(); if(share) openSharePage(); else el.innerHTML=legalHtml(); document.getElementById("auth").hidden=true; document.getElementById("app").hidden=true; window.scrollTo({top:0}); }
   else { el.innerHTML=""; const on=!(me||demo); document.getElementById("auth").hidden=!on; document.getElementById("app").hidden=on; }
 }
 window.addEventListener("hashchange", route);
 document.addEventListener("click", e=>{ if(e.target.closest("[data-legal-back]")){ e.preventDefault(); try{ history.replaceState(null,"",location.pathname+location.search); }catch(err){ location.hash=""; } route(); } });
-function showAuth(on){ if(on && studio) closeStudio(); if(on){ chData.data=null; chData.err=null; } if(location.hash==="#privacy"){ route(); return; } document.getElementById("auth").hidden=!on; document.getElementById("app").hidden=on; if(on) closeSheet(); }
+function showAuth(on){ if(on && studio) closeStudio(); if(on){ chData.data=null; chData.err=null; } if(location.hash==="#privacy" || isShare()){ route(); return; } document.getElementById("auth").hidden=!on; document.getElementById("app").hidden=on; if(on) closeSheet(); }
 // Modes: "in" sign in, "up" create account, "forgot" send a reset link, "newpass" choose a new password.
 function setAuthMode(mode){
   if(mode===true) mode="up"; if(mode===false) mode="in";
